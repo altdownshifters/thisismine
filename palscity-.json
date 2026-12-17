@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-17T06:18:53.543Z",
-  "updatedAt": "2026-12-17T10:53:30.190Z",
+  "updatedAt": "2026-12-17T15:57:56.960Z",
   "isArchived": false,
-  "versionId": "de498d84-e592-4d2d-a89a-581d9153e6b0",
+  "versionId": "86589317-6a20-49c5-b04f-3e2b75d965d5",
   "triggerCount": 0,
   "nodes": [
     {
@@ -176,7 +176,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const rawSetCookie = $input.first().json.headers['set-cookie'];\nconst cookies = Array.isArray(rawSetCookie)\n  ? rawSetCookie\n  : rawSetCookie\n    ? [rawSetCookie]\n    : [];\n\n// Deduplicate by cookie name (keeps the latest value if a name appears more than once)\nconst cookieMap = new Map();\nfor (const entry of cookies) {\n  const pair = entry.split(';')[0].trim();\n  const eqIndex = pair.indexOf('=');\n  if (eqIndex > 0) {\n    const name = pair.slice(0, eqIndex).trim();\n    const value = pair.slice(eqIndex + 1).trim();\n    if (value && value !== 'deleted') {\n      cookieMap.set(name, `${name}=${value}`);\n    }\n  }\n}\n\nconst cookieHeader = Array.from(cookieMap.values()).join('; ');\n\nconst headers = {\n  \"accept-encoding\": \"gzip, deflate, br, zstd\",\n  \"accept-language\": \"en-US,en;q=0.9\",\n  \"origin\": \"https://palscity.com\",\n  \"priority\": \"u=1, i\",\n  \"referer\": \"https://palscity.com/\",\n  \"sec-ch-ua-mobile\": \"?0\",\n  \"sec-ch-ua-platform\": \"Windows\",\n  \"sec-fetch-dest\": \"empty\",\n  \"sec-fetch-mode\": \"cors\",\n  \"sec-fetch-site\": \"same-origin\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36\",\n  \"x-requested-with\": \"XMLHttpRequest\",\n  ...(cookieHeader ? { \"cookie\": cookieHeader } : {})\n};\n\nreturn [{ json: { headers } }];"
+        "jsCode": "const rawSetCookie = $input.first().json.headers['set-cookie'];\nconst cookies = Array.isArray(rawSetCookie)\n  ? rawSetCookie\n  : rawSetCookie\n    ? [rawSetCookie]\n    : [];\n\n// Deduplicate by cookie name (keeps the latest value if a name appears more than once)\nconst cookieMap = new Map();\nfor (const entry of cookies) {\n  const pair = entry.split(';')[0].trim();\n  const eqIndex = pair.indexOf('=');\n  if (eqIndex > 0) {\n    const name = pair.slice(0, eqIndex).trim();\n    const value = pair.slice(eqIndex + 1).trim();\n    if (value && value !== 'deleted') {\n      cookieMap.set(name, `${name}=${value}`);\n    }\n  }\n}\n\nconst cookieHeader = Array.from(cookieMap.values()).join('; ');\n\nconst headers = {\n  \"accept\": \"application/json, text/javascript, */*; q=0.01\",\n  \"accept-encoding\": \"gzip, deflate, br, zstd\",\n  \"accept-language\": \"en-US,en;q=0.9\",\n  \"origin\": \"https://palscity.com\",\n  \"priority\": \"u=1, i\",\n  \"referer\": \"https://palscity.com/\",\n  \"sec-ch-ua-mobile\": \"?0\",\n  \"sec-ch-ua-platform\": \"Windows\",\n  \"sec-fetch-dest\": \"empty\",\n  \"sec-fetch-mode\": \"cors\",\n  \"sec-fetch-site\": \"same-origin\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36\",\n  \"x-requested-with\": \"XMLHttpRequest\",\n  ...(cookieHeader ? { \"cookie\": cookieHeader } : {})\n};\n\nreturn [{ json: { headers } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -186,6 +186,29 @@
       ],
       "id": "57861c84-2a14-4283-9913-0f4369721c39",
       "name": "buildHeaders"
+    },
+    {
+      "parameters": {
+        "url": "https://palscity.com/",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $json.headersJson }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -608,
+        -384
+      ],
+      "id": "70b5f563-54ac-44bb-a3f9-7c7d6fe8c36c",
+      "name": "HTTP Request"
     }
   ],
   "connections": {
