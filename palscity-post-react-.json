@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-17T07:23:14.007Z",
+  "updatedAt": "2026-12-17T11:52:25.092Z",
   "isArchived": false,
-  "versionId": "4b110e61-7841-437a-8478-cdf0d629a5ab",
+  "versionId": "632e8299-11be-4602-8b35-0bae241f9221",
   "triggerCount": 0,
   "nodes": [
     {
@@ -15,7 +15,7 @@
         "url": "https://palscity.com/includes/ajax/posts/reaction.php",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ JSON.stringify($json.headers) }}",
+        "jsonHeaders": "={{ JSON.stringify($json.headersJson) }}",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -30,7 +30,7 @@
             },
             {
               "name": "id",
-              "value": "25250"
+              "value": "35777"
             }
           ]
         },
