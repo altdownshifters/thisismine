@@ -1,0 +1,109 @@
+{
+  "id": "HP1sIamwJQ7cAj8k",
+  "name": "palscity-post-react",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-17T07:13:48.056Z",
+  "updatedAt": "2026-12-17T07:23:14.007Z",
+  "isArchived": false,
+  "versionId": "4b110e61-7841-437a-8478-cdf0d629a5ab",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://palscity.com/includes/ajax/posts/reaction.php",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ JSON.stringify($json.headers) }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "do",
+              "value": "react_post"
+            },
+            {
+              "name": "reaction",
+              "value": "like"
+            },
+            {
+              "name": "id",
+              "value": "25250"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c9e49434-256c-4985-b1eb-021d83df3810",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Eq7iWlWHlJoOFZiU",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Eq7iWlWHlJoOFZiU",
+          "cachedResultName": "palscity"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
+      "name": "Call 'palscity'"
+    }
+  ],
+  "connections": {
+    "Call 'palscity'": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "HP1sIamwJQ7cAj8k",
+      "projectId": "GWjHbV4WVzxYGws4",
+      "createdAt": "2026-12-17T07:13:48.058Z",
+      "updatedAt": "2026-12-17T07:13:48.058Z"
+    }
+  ],
+  "activeVersion": null
+}
