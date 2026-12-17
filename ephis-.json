@@ -1,0 +1,44 @@
+{
+  "id": "a2Mtep2StUKOxoWH",
+  "name": "ephis",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-15T12:59:01.991Z",
+  "updatedAt": "2026-12-15T12:59:05.049Z",
+  "isArchived": false,
+  "versionId": "fa7a6ec8-faaf-45d1-9fc2-02ab835a30a8",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fe2f090e-07d8-45fa-8eb8-6b6ac072badc",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "connections": {},
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "a2Mtep2StUKOxoWH",
+      "projectId": "GWjHbV4WVzxYGws4",
+      "createdAt": "2026-12-15T12:59:01.995Z",
+      "updatedAt": "2026-12-15T12:59:01.995Z"
+    }
+  ],
+  "activeVersion": null
+}
