@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-17T11:52:25.092Z",
+  "updatedAt": "2026-12-17T15:55:53.740Z",
   "isArchived": false,
-  "versionId": "632e8299-11be-4602-8b35-0bae241f9221",
+  "versionId": "5bc0f8f4-a076-40d5-8291-6f4c0d0f929d",
   "triggerCount": 0,
   "nodes": [
     {
@@ -15,7 +15,7 @@
         "url": "https://palscity.com/includes/ajax/posts/reaction.php",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ JSON.stringify($json.headersJson) }}",
+        "jsonHeaders": "={{ $json.headersJson }}",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -26,7 +26,7 @@
             },
             {
               "name": "reaction",
-              "value": "like"
+              "value": "love"
             },
             {
               "name": "id",
@@ -39,8 +39,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        0,
-        0
+        320,
+        96
       ],
       "id": "c9e49434-256c-4985-b1eb-021d83df3810",
       "name": "HTTP Request"
@@ -67,11 +67,47 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        -192,
-        0
+        -736,
+        -96
       ],
       "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
       "name": "Call 'palscity'"
+    },
+    {
+      "parameters": {
+        "jsCode": "const html = $input.first().json.data || '';\n\n// Extract all <script>...</script> blocks\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\n\nlet secret = null;\nlet match;\n\nwhile ((match = scriptRegex.exec(html)) !== null) {\n  const rawText = match[1];\n  if (rawText.includes('secret')) {\n    const secretMatch = rawText.match(secretRegex);\n    if (secretMatch) {\n      secret = secretMatch[1];\n      break;\n    }\n  }\n}\n\n// Grab the existing headers object to pass straight through\nconst rawHeaders =$('Call \\'palscity\\'').first().json.headersJson;\nconst headers = typeof rawHeaders === 'string' ? JSON.parse(rawHeaders) : rawHeaders;\n\nreturn [{\n  json: {\n    secret,\n    headersJson: JSON.stringify(headers)\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        128
+      ],
+      "id": "fc723786-a72e-4473-9db4-02fdcd02ffec",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "url": "https://palscity.com/",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $json.headersJson }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -448,
+        -272
+      ],
+      "id": "15f62279-7a1a-44bc-a422-99d583849ba8",
+      "name": "HTTP Request1"
     }
   ],
   "connections": {
@@ -79,7 +115,18 @@
       "main": [
         [
           {
-            "node": "HTTP Request",
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
             "type": "main",
             "index": 0
           }
