@@ -1,0 +1,125 @@
+{
+  "id": "Eq7iWlWHlJoOFZiU",
+  "name": "palscity",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-17T06:18:53.543Z",
+  "updatedAt": "2026-12-17T07:16:59.532Z",
+  "isArchived": false,
+  "versionId": "025d4066-69b8-4a30-bb32-5fbd604cf23d",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://palscity.com/includes/ajax/core/signin.php",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n        \"accept-encoding\": \"gzip, deflate, br, zstd\",\n        \"accept-language\": \"en-US,en;q=0.9\",\n        \"origin\": \"https://palscity.com\",\n        \"priority\": \"u=1, i\",\n        \"referer\": \"https://palscity.com/\",\n        \"sec-ch-ua-mobile\": \"?0\",\n        \"sec-ch-ua-platform\": \"Windows\",\n        \"sec-fetch-dest\": \"empty\",\n        \"sec-fetch-mode\": \"cors\",\n        \"sec-fetch-site\": \"same-origin\",\n        \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36\",\n        \"x-requested-with\": \"XMLHttpRequest\"\n    }",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "username_email",
+              "value": "reelghost"
+            },
+            {
+              "name": "password",
+              "value": "00n4ceynRaD@"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -16,
+        -144
+      ],
+      "id": "20acfccd-e436-42da-b016-8975af4535c9",
+      "name": "sessionLogin"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawSetCookie = $input.first().json.headers['set-cookie'];\nconst cookies = Array.isArray(rawSetCookie)\n  ? rawSetCookie\n  : rawSetCookie\n    ? [rawSetCookie]\n    : [];\n\n// Deduplicate by cookie name (keeps the latest value if a name appears more than once)\nconst cookieMap = new Map();\nfor (const entry of cookies) {\n  const pair = entry.split(';')[0].trim();\n  const eqIndex = pair.indexOf('=');\n  if (eqIndex > 0) {\n    const name = pair.slice(0, eqIndex).trim();\n    const value = pair.slice(eqIndex + 1).trim();\n    if (value && value !== 'deleted') {\n      cookieMap.set(name, `${name}=${value}`);\n    }\n  }\n}\n\nconst cookieHeader = Array.from(cookieMap.values()).join('; ');\n\nconst headers = {\n  \"accept-encoding\": \"gzip, deflate, br, zstd\",\n  \"accept-language\": \"en-US,en;q=0.9\",\n  \"origin\": \"https://palscity.com\",\n  \"priority\": \"u=1, i\",\n  \"referer\": \"https://palscity.com/\",\n  \"sec-ch-ua-mobile\": \"?0\",\n  \"sec-ch-ua-platform\": \"Windows\",\n  \"sec-fetch-dest\": \"empty\",\n  \"sec-fetch-mode\": \"cors\",\n  \"sec-fetch-site\": \"same-origin\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36\",\n  \"x-requested-with\": \"XMLHttpRequest\",\n  ...(cookieHeader ? { \"cookie\": cookieHeader } : {})\n};\n\nreturn [{ json: { headers } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        -144
+      ],
+      "id": "57861c84-2a14-4283-9913-0f4369721c39",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -240,
+        -144
+      ],
+      "id": "a2e84d87-3a58-4f79-a68c-bab7c1ce41a7",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "connections": {
+    "sessionLogin": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        []
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "sessionLogin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "Eq7iWlWHlJoOFZiU",
+      "projectId": "GWjHbV4WVzxYGws4",
+      "createdAt": "2026-12-17T06:18:53.549Z",
+      "updatedAt": "2026-12-17T06:18:53.549Z"
+    }
+  ],
+  "activeVersion": null
+}
