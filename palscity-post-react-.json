@@ -2,11 +2,11 @@
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
   "active": true,
-  "activeVersionId": "02eddcd2-44cc-4349-81d8-1b1a9c26482c",
+  "activeVersionId": "cd9fbc12-b0e0-4c0b-b118-e3048ab3e687",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-18T03:47:32.722Z",
+  "updatedAt": "2026-12-18T06:09:23.085Z",
   "isArchived": false,
-  "versionId": "02eddcd2-44cc-4349-81d8-1b1a9c26482c",
+  "versionId": "cd9fbc12-b0e0-4c0b-b118-e3048ab3e687",
   "triggerCount": 1,
   "nodes": [
     {
@@ -200,7 +200,7 @@
             },
             {
               "name": "video_category",
-              "value": "1"
+              "value": "={{ Math.floor(Math.random() * 2) + 1 }}"
             },
             {
               "name": "is_anonymous",
@@ -233,10 +233,6 @@
             {
               "name": "is_collaborative",
               "value": "false"
-            },
-            {
-              "name": "message",
-              "value": "={{ $('getTikData').item.json.data.title }}"
             }
           ]
         },
@@ -421,7 +417,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "02eddcd2-44cc-4349-81d8-1b1a9c26482c",
+    "versionId": "cd9fbc12-b0e0-4c0b-b118-e3048ab3e687",
     "workflowId": "HP1sIamwJQ7cAj8k",
     "nodes": [
       {
@@ -615,7 +611,7 @@
               },
               {
                 "name": "video_category",
-                "value": "1"
+                "value": "={{ Math.floor(Math.random() * 2) + 1 }}"
               },
               {
                 "name": "is_anonymous",
@@ -648,10 +644,6 @@
               {
                 "name": "is_collaborative",
                 "value": "false"
-              },
-              {
-                "name": "message",
-                "value": "={{ $('getTikData').item.json.data.title }}"
               }
             ]
           },
@@ -817,10 +809,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version 02eddcd2",
+    "name": "Version cd9fbc12",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-18T03:47:32.725Z",
-    "updatedAt": "2026-12-18T03:47:58.000Z"
+    "createdAt": "2026-12-18T06:09:23.086Z",
+    "updatedAt": "2026-12-18T06:09:36.000Z"
   }
 }
