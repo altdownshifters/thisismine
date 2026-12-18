@@ -1,0 +1,507 @@
+{
+  "id": "k1S0kxkA9OGkS2Wr",
+  "name": "palscPostLiker",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-18T13:06:54.057Z",
+  "updatedAt": "2026-12-18T15:59:17.561Z",
+  "isArchived": false,
+  "versionId": "8d44e97b-cdcd-4e76-b5ce-d0cc6db5a3bb",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -16
+      ],
+      "id": "99c2c48f-cfd1-4d24-bbd8-71c65be29fa0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Eq7iWlWHlJoOFZiU",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Eq7iWlWHlJoOFZiU",
+          "cachedResultName": "palscity"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -416,
+        -128
+      ],
+      "id": "2511fa6d-98ae-41a8-bc80-b91eb17f98cf",
+      "name": "Call 'palscity'"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://palscity.com/includes/ajax/posts/reaction.php",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "do",
+              "value": "react_post"
+            },
+            {
+              "name": "reaction",
+              "value": "={{ ((arr) => arr[Math.floor(Math.random() * arr.length)])(['like','love','wow']) }}"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.post_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        592,
+        -192
+      ],
+      "id": "397c747b-acca-4909-ad9e-38b1513d8638",
+      "name": "postReact"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first()?.json || {};\nconst end = Number(input.end ?? 36320);\nconst count = 13;\nconst rangeSize =13; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -176
+      ],
+      "id": "09d1dc80-2f19-4ff1-8b65-7ce95b13eea7",
+      "name": "generatePostNumbers"
+    },
+    {
+      "parameters": {
+        "url": "https://palscity.com/includes/ajax/posts/who_reacts.php",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "post_id",
+              "value": "={{ $json.post }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        64,
+        -192
+      ],
+      "id": "81bd49e5-ac93-4a26-bfcf-4085e6057297",
+      "name": "checkIfLiked"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d81ddfec-fddc-4fc3-a520-9b8772e06c20",
+              "leftValue": "={{ $json.template }}",
+              "rightValue": "reelghost",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        240,
+        -16
+      ],
+      "id": "f44bfa80-12d2-4dbc-ae5f-d3792863050f",
+      "name": "Liked?"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const input = $input.item.json || {};\nconst raw =\n  typeof input === 'string'\n    ? input\n    : (input.data ?? input.html ?? input.body ?? JSON.stringify(input));\n\nconst text = String(raw);\nconst matches = [...text.matchAll(/post_id=(\\d+)/g)];\nconst postIds = [...new Set(matches.map((m) => Number(m[1])))];\nconst postId = postIds.length ? postIds[0] : null;\n\nreturn {\n  post_id: postId,\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        -256
+      ],
+      "id": "fc372dcc-3659-4cde-8bd9-ad9ac45e40c3",
+      "name": "getPostId"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://palscity.com/includes/ajax/data/upload.php",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'1').item.json.headers_json }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "secret",
+              "value": "={{ $('getGuid').item.json.secret }}"
+            },
+            {
+              "name": "type",
+              "value": "photos"
+            },
+            {
+              "name": "handle",
+              "value": "publisher"
+            },
+            {
+              "name": "multiple",
+              "value": "false"
+            },
+            {
+              "name": "item_upload",
+              "value": "true"
+            },
+            {
+              "name": "name",
+              "value": "reel.mp4"
+            },
+            {
+              "name": "guid",
+              "value": "={{ $('getGuid').item.json.guid }}"
+            },
+            {
+              "name": "chunkIndex",
+              "value": "0"
+            },
+            {
+              "name": "totalChunks",
+              "value": "1"
+            },
+            {
+              "name": "fileIndex",
+              "value": "0"
+            },
+            {
+              "name": "totalFiles",
+              "value": "1"
+            },
+            {
+              "name": "blur",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        320
+      ],
+      "id": "083cfc03-6948-49c5-9b08-a069f9fed9f8",
+      "name": "uploadVideoToPalscity"
+    },
+    {
+      "parameters": {
+        "jsCode": "const secret = $input.first().json.secret;\nconst guid = (typeof crypto !== 'undefined' && crypto.randomUUID)\n  ? crypto.randomUUID()\n  : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {\n      const r = Math.random() * 16 | 0;\n      const v = c === 'x' ? r : (r & 0x3 | 0x8);\n      return v.toString(16);\n    });\n\nreturn [{\n  json: {\n    ...$input.first().json,\n    guid,\n    secret\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -416,
+        480
+      ],
+      "id": "4a8c8a7f-1521-418c-9430-5436042b748c",
+      "name": "getGuid"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://palscity.com/includes/ajax/posts/post.php",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'1').item.json.headers_json }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "handle",
+              "value": "me"
+            },
+            {
+              "name": "photo_layout",
+              "value": "classic"
+            },
+            {
+              "name": "latitude",
+              "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
+            },
+            {
+              "name": "reel",
+              "value": "={{ JSON.stringify({ source: $json.file, width: 576, height: 1024 }) }}"
+            },
+            {
+              "name": "video_category",
+              "value": "={{ Math.floor(Math.random() * 2) + 1 }}"
+            },
+            {
+              "name": "is_anonymous",
+              "value": "false"
+            },
+            {
+              "name": "is_schedule",
+              "value": "false"
+            },
+            {
+              "name": "for_adult",
+              "value": "false"
+            },
+            {
+              "name": "tips_enabled",
+              "value": "true"
+            },
+            {
+              "name": "for_subscriptions",
+              "value": "false"
+            },
+            {
+              "name": "is_paid",
+              "value": "false"
+            },
+            {
+              "name": "is_paid_locked",
+              "value": "false"
+            },
+            {
+              "name": "is_collaborative",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        416
+      ],
+      "id": "bdfe615a-1c6e-43dc-b094-b67f3a3a71d5",
+      "name": "post"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Video uploading? {{ $json.processing }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        192
+      ],
+      "id": "5b1386bf-51cd-4491-a483-23a54022bd7b",
+      "name": "Send a text message",
+      "webhookId": "3d467ab4-14f2-4db0-8af7-9a79c7a4f064",
+      "credentials": {
+        "telegramApi": {
+          "id": "F1PYL8aAVf6w1hQL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json || {};\nconst rawHeaders = row.headers_json ?? row.headers ?? {};\n\nconst fallbackHeaders = {\n  'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n  'accept-language': 'en-US,en;q=0.9',\n  'origin': 'https://palscity.com',\n  'referer': 'https://palscity.com/',\n  'sec-ch-ua-mobile': '?0',\n  'sec-ch-ua-platform': 'Windows',\n  'sec-fetch-dest': 'document',\n  'sec-fetch-mode': 'navigate',\n  'sec-fetch-site': 'same-origin',\n  'user-agent':\n    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',\n  'x-requested-with': 'XMLHttpRequest',\n};\n\nlet savedHeaders = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  savedHeaders = JSON.parse(rawHeaders);\n  if (typeof savedHeaders === 'string') {\n    savedHeaders = JSON.parse(savedHeaders);\n  }\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  savedHeaders = rawHeaders;\n}\n\nconst headers = {\n  ...fallbackHeaders,\n  ...savedHeaders,\n};\n\ndelete headers['content-length'];\ndelete headers['Content-Length'];\ndelete headers['host'];\ndelete headers['Host'];\ndelete headers['accept-encoding'];\ndelete headers['Accept-Encoding'];\n\nconst response = await this.helpers.httpRequest({\n  method: 'GET',\n  url: 'https://palscity.com/',\n  headers,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nconst html =\n  typeof response.body === 'string'\n    ? response.body\n    : JSON.stringify(response.body ?? '');\n\nlet secret = null;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\n\nlet scriptMatch;\nwhile ((scriptMatch = scriptRegex.exec(html)) !== null) {\n  const rawText = scriptMatch[1];\n  if (rawText.includes('secret')) {\n    const match = rawText.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n  }\n}\n\nif (!secret) {\n  let pos = html.indexOf('secret');\n  while (pos !== -1) {\n    const slice = html.slice(Math.max(0, pos - 60), pos + 120);\n    const match = slice.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n    pos = html.indexOf('secret', pos + 6);\n  }\n}\n\nreturn [\n  {\n    json: {\n      secret,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        224
+      ],
+      "id": "6a3566be-0f35-4f50-8487-cc80d0bbbd90",
+      "name": "getSecret"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Call 'palscity'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'palscity'": {
+      "main": [
+        [
+          {
+            "node": "generatePostNumbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generatePostNumbers": {
+      "main": [
+        [
+          {
+            "node": "checkIfLiked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkIfLiked": {
+      "main": [
+        [
+          {
+            "node": "Liked?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Liked?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "getPostId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getPostId": {
+      "main": [
+        [
+          {
+            "node": "postReact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "uploadVideoToPalscity": {
+      "main": [
+        []
+      ]
+    },
+    "getGuid": {
+      "main": [
+        [
+          {
+            "node": "uploadVideoToPalscity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getSecret": {
+      "main": [
+        [
+          {
+            "node": "getGuid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "k1S0kxkA9OGkS2Wr",
+      "projectId": "GWjHbV4WVzxYGws4",
+      "createdAt": "2026-12-18T13:06:54.066Z",
+      "updatedAt": "2026-12-18T13:06:54.066Z"
+    }
+  ],
+  "activeVersion": null
+}
