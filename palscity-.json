@@ -2,11 +2,11 @@
   "id": "Eq7iWlWHlJoOFZiU",
   "name": "palscity",
   "active": true,
-  "activeVersionId": "d1cd092a-cc9e-4a90-9a07-7135a83b0818",
+  "activeVersionId": "c3347de9-fb51-4350-8ec6-63d1404dc94f",
   "createdAt": "2026-12-17T06:18:53.543Z",
-  "updatedAt": "2026-12-17T20:41:58.896Z",
+  "updatedAt": "2026-12-18T03:49:50.834Z",
   "isArchived": false,
-  "versionId": "d1cd092a-cc9e-4a90-9a07-7135a83b0818",
+  "versionId": "c3347de9-fb51-4350-8ec6-63d1404dc94f",
   "triggerCount": 0,
   "nodes": [
     {
@@ -41,8 +41,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -384,
-        -96
+        272,
+        -160
       ],
       "id": "20acfccd-e436-42da-b016-8975af4535c9",
       "name": "sessionLogin"
@@ -91,7 +91,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const row = $input.first()?.json;\nconst expiresMs = row?.expires_at ? new Date(row.expires_at).getTime() : 0;\nconst isValid = Boolean(row?.headers_json) && Date.now() < expiresMs;\n\nreturn [{\n  json: {\n    isValid,\n    headersJson: row?.headers_json || '',\n    secret: row?.secret || ''\n  }\n}];"
+        "jsCode": "const row = $input.first()?.json;\nconst expiresMs = row?.expires_at ? new Date(row.expires_at).getTime() : 0;\nconst isValid = Boolean(row?.headers_json) && Date.now() < expiresMs;\n\nreturn [{\n  json: {\n    isValid,\n    headers_json: row?.headers_json || '',\n    secret: row?.secret || ''\n  }\n}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -156,14 +156,14 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"service\": \"palscity\",\n  \"headers_json\": {{ JSON.stringify($('buildHeaders').first().json.headers) }},\n  \"expires_at\": \"{{ new Date(Date.now() +   5 * 60 * 1000).toISOString() }}\",\n  \"updated_at\": \"{{ new Date().toISOString() }}\",\n\"secret\": \"{{ $json.secret }}\"\n}",
+        "jsonBody": "={\n  \"service\": \"palscity\",\n  \"headers_json\": {{ JSON.stringify($('buildHeaders').first().json.headers) }},\n  \"expires_at\": \"{{ new Date(Date.now() +  2 * 60 * 60 * 1000).toISOString() }}\",\n  \"updated_at\": \"{{ new Date().toISOString() }}\"\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        544,
-        -80
+        640,
+        -272
       ],
       "id": "da8637d7-92ec-4c6b-bda6-087b63b106db",
       "name": "HTTP Request1",
@@ -181,48 +181,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -80,
-        -96
+        416,
+        -32
       ],
       "id": "57861c84-2a14-4283-9913-0f4369721c39",
       "name": "buildHeaders"
-    },
-    {
-      "parameters": {
-        "url": "https://palscity.com/",
-        "sendHeaders": true,
-        "specifyHeaders": "json",
-        "jsonHeaders": "={{ JSON.stringify($json.headers) }}",
-        "options": {
-          "response": {
-            "response": {
-              "responseFormat": "text"
-            }
-          }
-        }
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        64,
-        0
-      ],
-      "id": "70b5f563-54ac-44bb-a3f9-7c7d6fe8c36c",
-      "name": "HTTP Request"
-    },
-    {
-      "parameters": {
-        "jsCode": "const html = $input.first().json.data || '';\n\n//Extract all <script>...</script> blocks\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\n\nlet secret = null;\nlet match;\n\nwhile ((match = scriptRegex.exec(html)) !== null) {\n  const rawText = match[1];\n  if (rawText.includes('secret')) {\n    const secretMatch = rawText.match(secretRegex);\n    if (secretMatch) {\n      secret = secretMatch[1];\n      break;\n    }\n  }\n}\n\n// Grab the existing headers object to pass straight through\n// const rawHeaders =$('Call \\'palscity\\'').first().json.headersJson;\n// const headers = typeof rawHeaders === 'string' ? // //JSON.parse(rawHeaders) : rawHeaders;\n\nreturn [{\n  json: {\n    secret,\n  }\n}];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        240,
-        -16
-      ],
-      "id": "02e8f2c3-c70e-416e-bd44-f5749e6a9a7b",
-      "name": "getSecret",
-      "alwaysOutputData": true
     }
   ],
   "connections": {
@@ -286,28 +249,6 @@
       "main": [
         [
           {
-            "node": "HTTP Request",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HTTP Request": {
-      "main": [
-        [
-          {
-            "node": "getSecret",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "getSecret": {
-      "main": [
-        [
-          {
             "node": "HTTP Request1",
             "type": "main",
             "index": 0
@@ -337,7 +278,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "d1cd092a-cc9e-4a90-9a07-7135a83b0818",
+    "versionId": "c3347de9-fb51-4350-8ec6-63d1404dc94f",
     "workflowId": "Eq7iWlWHlJoOFZiU",
     "nodes": [
       {
@@ -372,8 +313,8 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          -384,
-          -96
+          272,
+          -160
         ],
         "id": "20acfccd-e436-42da-b016-8975af4535c9",
         "name": "sessionLogin"
@@ -422,7 +363,7 @@
       },
       {
         "parameters": {
-          "jsCode": "const row = $input.first()?.json;\nconst expiresMs = row?.expires_at ? new Date(row.expires_at).getTime() : 0;\nconst isValid = Boolean(row?.headers_json) && Date.now() < expiresMs;\n\nreturn [{\n  json: {\n    isValid,\n    headersJson: row?.headers_json || '',\n    secret: row?.secret || ''\n  }\n}];"
+          "jsCode": "const row = $input.first()?.json;\nconst expiresMs = row?.expires_at ? new Date(row.expires_at).getTime() : 0;\nconst isValid = Boolean(row?.headers_json) && Date.now() < expiresMs;\n\nreturn [{\n  json: {\n    isValid,\n    headers_json: row?.headers_json || '',\n    secret: row?.secret || ''\n  }\n}];"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -487,14 +428,14 @@
           },
           "sendBody": true,
           "specifyBody": "json",
-          "jsonBody": "={\n  \"service\": \"palscity\",\n  \"headers_json\": {{ JSON.stringify($('buildHeaders').first().json.headers) }},\n  \"expires_at\": \"{{ new Date(Date.now() +   5 * 60 * 1000).toISOString() }}\",\n  \"updated_at\": \"{{ new Date().toISOString() }}\",\n\"secret\": \"{{ $json.secret }}\"\n}",
+          "jsonBody": "={\n  \"service\": \"palscity\",\n  \"headers_json\": {{ JSON.stringify($('buildHeaders').first().json.headers) }},\n  \"expires_at\": \"{{ new Date(Date.now() +  2 * 60 * 60 * 1000).toISOString() }}\",\n  \"updated_at\": \"{{ new Date().toISOString() }}\"\n}",
           "options": {}
         },
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          544,
-          -80
+          640,
+          -272
         ],
         "id": "da8637d7-92ec-4c6b-bda6-087b63b106db",
         "name": "HTTP Request1",
@@ -512,48 +453,11 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -80,
-          -96
+          416,
+          -32
         ],
         "id": "57861c84-2a14-4283-9913-0f4369721c39",
         "name": "buildHeaders"
-      },
-      {
-        "parameters": {
-          "url": "https://palscity.com/",
-          "sendHeaders": true,
-          "specifyHeaders": "json",
-          "jsonHeaders": "={{ JSON.stringify($json.headers) }}",
-          "options": {
-            "response": {
-              "response": {
-                "responseFormat": "text"
-              }
-            }
-          }
-        },
-        "type": "n8n-nodes-base.httpRequest",
-        "typeVersion": 4.5,
-        "position": [
-          64,
-          0
-        ],
-        "id": "70b5f563-54ac-44bb-a3f9-7c7d6fe8c36c",
-        "name": "HTTP Request"
-      },
-      {
-        "parameters": {
-          "jsCode": "const html = $input.first().json.data || '';\n\n//Extract all <script>...</script> blocks\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\n\nlet secret = null;\nlet match;\n\nwhile ((match = scriptRegex.exec(html)) !== null) {\n  const rawText = match[1];\n  if (rawText.includes('secret')) {\n    const secretMatch = rawText.match(secretRegex);\n    if (secretMatch) {\n      secret = secretMatch[1];\n      break;\n    }\n  }\n}\n\n// Grab the existing headers object to pass straight through\n// const rawHeaders =$('Call \\'palscity\\'').first().json.headersJson;\n// const headers = typeof rawHeaders === 'string' ? // //JSON.parse(rawHeaders) : rawHeaders;\n\nreturn [{\n  json: {\n    secret,\n  }\n}];"
-        },
-        "type": "n8n-nodes-base.code",
-        "typeVersion": 2,
-        "position": [
-          240,
-          -16
-        ],
-        "id": "02e8f2c3-c70e-416e-bd44-f5749e6a9a7b",
-        "name": "getSecret",
-        "alwaysOutputData": true
       }
     ],
     "connections": {
@@ -617,28 +521,6 @@
         "main": [
           [
             {
-              "node": "HTTP Request",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "HTTP Request": {
-        "main": [
-          [
-            {
-              "node": "getSecret",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "getSecret": {
-        "main": [
-          [
-            {
               "node": "HTTP Request1",
               "type": "main",
               "index": 0
@@ -649,10 +531,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "palscity",
-    "description": null,
+    "name": "Version c3347de9",
+    "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-17T20:41:58.900Z",
-    "updatedAt": "2026-12-17T20:43:16.000Z"
+    "createdAt": "2026-12-18T03:49:50.835Z",
+    "updatedAt": "2026-12-18T03:56:17.000Z"
   }
 }
