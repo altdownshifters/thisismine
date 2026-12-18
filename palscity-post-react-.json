@@ -1,12 +1,12 @@
 {
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
-  "active": false,
-  "activeVersionId": null,
+  "active": true,
+  "activeVersionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-18T11:58:38.351Z",
+  "updatedAt": "2026-12-18T12:56:50.182Z",
   "isArchived": false,
-  "versionId": "357de6ad-f3c0-4f6f-a7d6-a40d9c82aff9",
+  "versionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
   "triggerCount": 1,
   "nodes": [
     {
@@ -39,14 +39,20 @@
     },
     {
       "parameters": {
-        "url": "https://tiktok-video-downloader-api-no-watermark.p.rapidapi.com/tiktok",
+        "url": "https://annzw.jojapi.net/getVideo",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={\"url\": \"{{ $('Telegram Trigger').item.json.message.text }}\", \"hd\":1}",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "{\"x-rapidapi-key\":\"63481c1c2fmsh092aa3cc410a269p16d4b9jsnb1a7ed185d0b\",\n    \"x-rapidapi-host\": \"tiktok-video-downloader-api-no-watermark.p.rapidapi.com\"}",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\n        \"url\": \"{{ $('Telegram Trigger').item.json.message.text }}\",\n        \"hd\": 1\n    }",
-        "options": {}
+        "jsonHeaders": "{\"X-JoJAPI-Key\": \"jk_IRg6GNzL8PAvDLQkgIlrLlTiYK9C4AmY8yvBRhGPsHC4EFazmldGSgraDHUUNcvn\"}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
@@ -416,5 +422,409 @@
       "updatedAt": "2026-12-17T07:13:48.058Z"
     }
   ],
-  "activeVersion": null
+  "activeVersion": {
+    "versionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
+    "workflowId": "HP1sIamwJQ7cAj8k",
+    "nodes": [
+      {
+        "parameters": {
+          "workflowId": {
+            "__rl": true,
+            "value": "Eq7iWlWHlJoOFZiU",
+            "mode": "list",
+            "cachedResultUrl": "/workflow/Eq7iWlWHlJoOFZiU",
+            "cachedResultName": "palscity"
+          },
+          "workflowInputs": {
+            "mappingMode": "defineBelow",
+            "value": {},
+            "matchingColumns": [],
+            "schema": [],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": true
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.executeWorkflow",
+        "typeVersion": 1.4,
+        "position": [
+          -768,
+          -544
+        ],
+        "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
+        "name": "Call 'palscity'"
+      },
+      {
+        "parameters": {
+          "url": "https://annzw.jojapi.net/getVideo",
+          "sendQuery": true,
+          "specifyQuery": "json",
+          "jsonQuery": "={\"url\": \"{{ $('Telegram Trigger').item.json.message.text }}\", \"hd\":1}",
+          "sendHeaders": true,
+          "specifyHeaders": "json",
+          "jsonHeaders": "{\"X-JoJAPI-Key\": \"jk_IRg6GNzL8PAvDLQkgIlrLlTiYK9C4AmY8yvBRhGPsHC4EFazmldGSgraDHUUNcvn\"}",
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            }
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -240,
+          -512
+        ],
+        "id": "6d55fbed-efea-4b3d-99f5-f341266bee57",
+        "name": "getTikData"
+      },
+      {
+        "parameters": {
+          "url": "={{ $json.data.hdplay }}",
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "file"
+              }
+            }
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -16,
+          -512
+        ],
+        "id": "7d77a17c-988d-42e2-83db-19ae4b01207f",
+        "name": "downloadVideo"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://palscity.com/includes/ajax/data/upload.php",
+          "sendHeaders": true,
+          "specifyHeaders": "json",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+          "sendBody": true,
+          "contentType": "multipart-form-data",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "secret",
+                "value": "={{ $('getGuid').item.json.secret }}"
+              },
+              {
+                "name": "type",
+                "value": "reel"
+              },
+              {
+                "name": "handle",
+                "value": "publisher"
+              },
+              {
+                "name": "multiple",
+                "value": "false"
+              },
+              {
+                "name": "item_upload",
+                "value": "true"
+              },
+              {
+                "name": "name",
+                "value": "reel.mp4"
+              },
+              {
+                "name": "guid",
+                "value": "={{ $('getGuid').item.json.guid }}"
+              },
+              {
+                "name": "chunkIndex",
+                "value": "0"
+              },
+              {
+                "name": "totalChunks",
+                "value": "1"
+              },
+              {
+                "name": "fileIndex",
+                "value": "0"
+              },
+              {
+                "name": "totalFiles",
+                "value": "1"
+              },
+              {
+                "name": "blur",
+                "value": "false"
+              },
+              {
+                "parameterType": "formBinaryData",
+                "name": "file",
+                "inputDataFieldName": "data"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          208,
+          -512
+        ],
+        "id": "87623714-8171-4fa3-a24a-48897824b05c",
+        "name": "uploadVideoToPalscity"
+      },
+      {
+        "parameters": {
+          "jsCode": "const secret = $input.first().json.secret;\nconst guid = (typeof crypto !== 'undefined' && crypto.randomUUID)\n  ? crypto.randomUUID()\n  : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {\n      const r = Math.random() * 16 | 0;\n      const v = c === 'x' ? r : (r & 0x3 | 0x8);\n      return v.toString(16);\n    });\n\nreturn [{\n  json: {\n    ...$input.first().json,\n    guid,\n    secret\n  }\n}];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -464,
+          -512
+        ],
+        "id": "5e687d2b-e65c-4727-a946-a9f124b580be",
+        "name": "getGuid"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://palscity.com/includes/ajax/posts/post.php",
+          "sendHeaders": true,
+          "specifyHeaders": "json",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+          "sendBody": true,
+          "contentType": "multipart-form-data",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "handle",
+                "value": "me"
+              },
+              {
+                "name": "photo_layout",
+                "value": "classic"
+              },
+              {
+                "name": "latitude",
+                "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
+              },
+              {
+                "name": "longitude",
+                "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
+              },
+              {
+                "name": "reel",
+                "value": "={{ JSON.stringify({ source: $json.file, width: 576, height: 1024 }) }}"
+              },
+              {
+                "name": "video_category",
+                "value": "={{ Math.floor(Math.random() * 2) + 1 }}"
+              },
+              {
+                "name": "is_anonymous",
+                "value": "false"
+              },
+              {
+                "name": "is_schedule",
+                "value": "false"
+              },
+              {
+                "name": "for_adult",
+                "value": "false"
+              },
+              {
+                "name": "tips_enabled",
+                "value": "true"
+              },
+              {
+                "name": "for_subscriptions",
+                "value": "false"
+              },
+              {
+                "name": "is_paid",
+                "value": "false"
+              },
+              {
+                "name": "is_paid_locked",
+                "value": "false"
+              },
+              {
+                "name": "is_collaborative",
+                "value": "false"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          432,
+          -512
+        ],
+        "id": "fc2f2448-ee6f-4d41-88a4-c42a5196d001",
+        "name": "post"
+      },
+      {
+        "parameters": {
+          "updates": [
+            "message"
+          ],
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.telegramTrigger",
+        "typeVersion": 1.5,
+        "position": [
+          -720,
+          -944
+        ],
+        "id": "be61a683-f9bf-4917-b67c-aadd5513273d",
+        "name": "Telegram Trigger",
+        "webhookId": "bda69038-b668-4857-8d31-7cc65f1b0876",
+        "credentials": {
+          "telegramApi": {
+            "id": "F1PYL8aAVf6w1hQL",
+            "name": "Telegram account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+          "text": "=Video uploading? {{ $json.processing }}",
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          576,
+          -800
+        ],
+        "id": "285b0a6d-e42a-4a33-afed-73d736572bf9",
+        "name": "Send a text message",
+        "webhookId": "3d6c08de-7900-4809-ad4c-e630c8842b35",
+        "credentials": {
+          "telegramApi": {
+            "id": "F1PYL8aAVf6w1hQL",
+            "name": "Telegram account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const row = $input.first().json || {};\nconst rawHeaders = row.headers_json ?? row.headers ?? {};\n\nconst fallbackHeaders = {\n  'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n  'accept-language': 'en-US,en;q=0.9',\n  'origin': 'https://palscity.com',\n  'referer': 'https://palscity.com/',\n  'sec-ch-ua-mobile': '?0',\n  'sec-ch-ua-platform': 'Windows',\n  'sec-fetch-dest': 'document',\n  'sec-fetch-mode': 'navigate',\n  'sec-fetch-site': 'same-origin',\n  'user-agent':\n    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',\n  'x-requested-with': 'XMLHttpRequest',\n};\n\nlet savedHeaders = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  savedHeaders = JSON.parse(rawHeaders);\n  if (typeof savedHeaders === 'string') {\n    savedHeaders = JSON.parse(savedHeaders);\n  }\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  savedHeaders = rawHeaders;\n}\n\nconst headers = {\n  ...fallbackHeaders,\n  ...savedHeaders,\n};\n\ndelete headers['content-length'];\ndelete headers['Content-Length'];\ndelete headers['host'];\ndelete headers['Host'];\ndelete headers['accept-encoding'];\ndelete headers['Accept-Encoding'];\n\nconst response = await this.helpers.httpRequest({\n  method: 'GET',\n  url: 'https://palscity.com/',\n  headers,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nconst html =\n  typeof response.body === 'string'\n    ? response.body\n    : JSON.stringify(response.body ?? '');\n\nlet secret = null;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\n\nlet scriptMatch;\nwhile ((scriptMatch = scriptRegex.exec(html)) !== null) {\n  const rawText = scriptMatch[1];\n  if (rawText.includes('secret')) {\n    const match = rawText.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n  }\n}\n\nif (!secret) {\n  let pos = html.indexOf('secret');\n  while (pos !== -1) {\n    const slice = html.slice(Math.max(0, pos - 60), pos + 120);\n    const match = slice.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n    pos = html.indexOf('secret', pos + 6);\n  }\n}\n\nreturn [\n  {\n    json: {\n      secret,\n    },\n  },\n];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -496,
+          -768
+        ],
+        "id": "07b167fd-246b-4819-ae49-f6ac0fe6e3cb",
+        "name": "getSecret"
+      }
+    ],
+    "connections": {
+      "Call 'palscity'": {
+        "main": [
+          [
+            {
+              "node": "getSecret",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getTikData": {
+        "main": [
+          [
+            {
+              "node": "downloadVideo",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "downloadVideo": {
+        "main": [
+          [
+            {
+              "node": "uploadVideoToPalscity",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getGuid": {
+        "main": [
+          [
+            {
+              "node": "getTikData",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "uploadVideoToPalscity": {
+        "main": [
+          [
+            {
+              "node": "post",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Telegram Trigger": {
+        "main": [
+          [
+            {
+              "node": "Call 'palscity'",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "post": {
+        "main": [
+          [
+            {
+              "node": "Send a text message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "getSecret": {
+        "main": [
+          [
+            {
+              "node": "getGuid",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Patel kush",
+    "name": "Version 2d8cc94e",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-18T12:56:50.183Z",
+    "updatedAt": "2026-12-18T12:57:37.000Z"
+  }
 }
