@@ -2,11 +2,11 @@
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
   "active": true,
-  "activeVersionId": "1c816776-2ac0-4fb5-8f20-27435aef6d95",
+  "activeVersionId": "02eddcd2-44cc-4349-81d8-1b1a9c26482c",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-17T20:59:48.830Z",
+  "updatedAt": "2026-12-18T03:47:32.722Z",
   "isArchived": false,
-  "versionId": "1c816776-2ac0-4fb5-8f20-27435aef6d95",
+  "versionId": "02eddcd2-44cc-4349-81d8-1b1a9c26482c",
   "triggerCount": 1,
   "nodes": [
     {
@@ -31,8 +31,8 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        -688,
-        -512
+        -768,
+        -544
       ],
       "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
       "name": "Call 'palscity'"
@@ -83,7 +83,7 @@
         "url": "https://palscity.com/includes/ajax/data/upload.php",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headersJson }}",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -173,7 +173,7 @@
         "url": "https://palscity.com/includes/ajax/posts/post.php",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headersJson }}",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -261,8 +261,8 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        -656,
-        -848
+        -720,
+        -944
       ],
       "id": "be61a683-f9bf-4917-b67c-aadd5513273d",
       "name": "Telegram Trigger",
@@ -295,6 +295,19 @@
           "name": "Telegram account"
         }
       }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $input.first().json || {};\nconst rawHeaders = row.headers_json ?? row.headers ?? {};\n\nconst fallbackHeaders = {\n  'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n  'accept-language': 'en-US,en;q=0.9',\n  'origin': 'https://palscity.com',\n  'referer': 'https://palscity.com/',\n  'sec-ch-ua-mobile': '?0',\n  'sec-ch-ua-platform': 'Windows',\n  'sec-fetch-dest': 'document',\n  'sec-fetch-mode': 'navigate',\n  'sec-fetch-site': 'same-origin',\n  'user-agent':\n    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',\n  'x-requested-with': 'XMLHttpRequest',\n};\n\nlet savedHeaders = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  savedHeaders = JSON.parse(rawHeaders);\n  if (typeof savedHeaders === 'string') {\n    savedHeaders = JSON.parse(savedHeaders);\n  }\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  savedHeaders = rawHeaders;\n}\n\nconst headers = {\n  ...fallbackHeaders,\n  ...savedHeaders,\n};\n\ndelete headers['content-length'];\ndelete headers['Content-Length'];\ndelete headers['host'];\ndelete headers['Host'];\ndelete headers['accept-encoding'];\ndelete headers['Accept-Encoding'];\n\nconst response = await this.helpers.httpRequest({\n  method: 'GET',\n  url: 'https://palscity.com/',\n  headers,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nconst html =\n  typeof response.body === 'string'\n    ? response.body\n    : JSON.stringify(response.body ?? '');\n\nlet secret = null;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\n\nlet scriptMatch;\nwhile ((scriptMatch = scriptRegex.exec(html)) !== null) {\n  const rawText = scriptMatch[1];\n  if (rawText.includes('secret')) {\n    const match = rawText.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n  }\n}\n\nif (!secret) {\n  let pos = html.indexOf('secret');\n  while (pos !== -1) {\n    const slice = html.slice(Math.max(0, pos - 60), pos + 120);\n    const match = slice.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n    pos = html.indexOf('secret', pos + 6);\n  }\n}\n\nreturn [\n  {\n    json: {\n      secret,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        -768
+      ],
+      "id": "07b167fd-246b-4819-ae49-f6ac0fe6e3cb",
+      "name": "getSecret"
     }
   ],
   "connections": {
@@ -302,7 +315,7 @@
       "main": [
         [
           {
-            "node": "getGuid",
+            "node": "getSecret",
             "type": "main",
             "index": 0
           }
@@ -374,6 +387,17 @@
           }
         ]
       ]
+    },
+    "getSecret": {
+      "main": [
+        [
+          {
+            "node": "getGuid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "nodeGroups": [],
@@ -397,7 +421,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "1c816776-2ac0-4fb5-8f20-27435aef6d95",
+    "versionId": "02eddcd2-44cc-4349-81d8-1b1a9c26482c",
     "workflowId": "HP1sIamwJQ7cAj8k",
     "nodes": [
       {
@@ -422,8 +446,8 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.4,
         "position": [
-          -688,
-          -512
+          -768,
+          -544
         ],
         "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
         "name": "Call 'palscity'"
@@ -474,7 +498,7 @@
           "url": "https://palscity.com/includes/ajax/data/upload.php",
           "sendHeaders": true,
           "specifyHeaders": "json",
-          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headersJson }}",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
           "sendBody": true,
           "contentType": "multipart-form-data",
           "bodyParameters": {
@@ -564,7 +588,7 @@
           "url": "https://palscity.com/includes/ajax/posts/post.php",
           "sendHeaders": true,
           "specifyHeaders": "json",
-          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headersJson }}",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
           "sendBody": true,
           "contentType": "multipart-form-data",
           "bodyParameters": {
@@ -652,8 +676,8 @@
         "type": "n8n-nodes-base.telegramTrigger",
         "typeVersion": 1.5,
         "position": [
-          -656,
-          -848
+          -720,
+          -944
         ],
         "id": "be61a683-f9bf-4917-b67c-aadd5513273d",
         "name": "Telegram Trigger",
@@ -686,6 +710,19 @@
             "name": "Telegram account"
           }
         }
+      },
+      {
+        "parameters": {
+          "jsCode": "const row = $input.first().json || {};\nconst rawHeaders = row.headers_json ?? row.headers ?? {};\n\nconst fallbackHeaders = {\n  'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',\n  'accept-language': 'en-US,en;q=0.9',\n  'origin': 'https://palscity.com',\n  'referer': 'https://palscity.com/',\n  'sec-ch-ua-mobile': '?0',\n  'sec-ch-ua-platform': 'Windows',\n  'sec-fetch-dest': 'document',\n  'sec-fetch-mode': 'navigate',\n  'sec-fetch-site': 'same-origin',\n  'user-agent':\n    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36',\n  'x-requested-with': 'XMLHttpRequest',\n};\n\nlet savedHeaders = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  savedHeaders = JSON.parse(rawHeaders);\n  if (typeof savedHeaders === 'string') {\n    savedHeaders = JSON.parse(savedHeaders);\n  }\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  savedHeaders = rawHeaders;\n}\n\nconst headers = {\n  ...fallbackHeaders,\n  ...savedHeaders,\n};\n\ndelete headers['content-length'];\ndelete headers['Content-Length'];\ndelete headers['host'];\ndelete headers['Host'];\ndelete headers['accept-encoding'];\ndelete headers['Accept-Encoding'];\n\nconst response = await this.helpers.httpRequest({\n  method: 'GET',\n  url: 'https://palscity.com/',\n  headers,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nconst html =\n  typeof response.body === 'string'\n    ? response.body\n    : JSON.stringify(response.body ?? '');\n\nlet secret = null;\nconst secretRegex = /['\"]?secret['\"]?\\s*[:=]\\s*['\"]([a-f0-9]{32})['\"]/i;\nconst scriptRegex = /<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi;\n\nlet scriptMatch;\nwhile ((scriptMatch = scriptRegex.exec(html)) !== null) {\n  const rawText = scriptMatch[1];\n  if (rawText.includes('secret')) {\n    const match = rawText.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n  }\n}\n\nif (!secret) {\n  let pos = html.indexOf('secret');\n  while (pos !== -1) {\n    const slice = html.slice(Math.max(0, pos - 60), pos + 120);\n    const match = slice.match(secretRegex);\n    if (match) {\n      secret = match[1];\n      break;\n    }\n    pos = html.indexOf('secret', pos + 6);\n  }\n}\n\nreturn [\n  {\n    json: {\n      secret,\n    },\n  },\n];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -496,
+          -768
+        ],
+        "id": "07b167fd-246b-4819-ae49-f6ac0fe6e3cb",
+        "name": "getSecret"
       }
     ],
     "connections": {
@@ -693,7 +730,7 @@
         "main": [
           [
             {
-              "node": "getGuid",
+              "node": "getSecret",
               "type": "main",
               "index": 0
             }
@@ -765,14 +802,25 @@
             }
           ]
         ]
+      },
+      "getSecret": {
+        "main": [
+          [
+            {
+              "node": "getGuid",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version 1c816776",
+    "name": "Version 02eddcd2",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-17T20:59:48.833Z",
-    "updatedAt": "2026-12-17T21:01:44.000Z"
+    "createdAt": "2026-12-18T03:47:32.725Z",
+    "updatedAt": "2026-12-18T03:47:58.000Z"
   }
 }
