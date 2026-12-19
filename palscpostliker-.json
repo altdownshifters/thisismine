@@ -4,9 +4,9 @@
   "active": false,
   "activeVersionId": null,
   "createdAt": "2026-12-18T13:06:54.057Z",
-  "updatedAt": "2026-12-18T19:50:51.385Z",
+  "updatedAt": "2026-12-19T04:00:37.711Z",
   "isArchived": false,
-  "versionId": "58a01601-8967-46da-8261-667641f85e2b",
+  "versionId": "44e80502-4c4b-4188-b843-5501e3d99390",
   "triggerCount": 0,
   "nodes": [
     {
@@ -86,7 +86,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const input = $input.first()?.json || {};\nconst end = Number(input.end ?? 36438);\nconst count = 17;\nconst rangeSize =10000; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
+        "jsCode": "const input = $input.first()?.json || {};\nconst end = Number(input.end ?? 36438$input.first().json.post_id);\nconst count = 17;\nconst rangeSize =10000; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -432,7 +432,7 @@
       "main": [
         [
           {
-            "node": "generatePostNumbers",
+            "node": "getSecret",
             "type": "main",
             "index": 0
           }
@@ -497,7 +497,13 @@
     },
     "post": {
       "main": [
-        []
+        [
+          {
+            "node": "generatePostNumbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "getSecret": {
