@@ -2,11 +2,11 @@
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
   "active": true,
-  "activeVersionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
+  "activeVersionId": "8e86c933-211e-406e-801e-d1f7dfd1c3bf",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-19T08:00:41.083Z",
+  "updatedAt": "2026-12-19T09:49:28.564Z",
   "isArchived": false,
-  "versionId": "43481036-47c9-4487-ae42-50bcfc7cea68",
+  "versionId": "8e86c933-211e-406e-801e-d1f7dfd1c3bf",
   "triggerCount": 1,
   "nodes": [
     {
@@ -201,8 +201,8 @@
               "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
             },
             {
-              "name": "={{ Math.random() < 0.5 ? 'reel' : 'video' }}",
-              "value": "={{ JSON.stringify({ source: $json.file, width: 576, height: 1024 }) }}"
+              "name": "=reel",
+              "value": "={{ JSON.stringify({ source: $json.file}) }}"
             },
             {
               "name": "video_category",
@@ -423,7 +423,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
+    "versionId": "8e86c933-211e-406e-801e-d1f7dfd1c3bf",
     "workflowId": "HP1sIamwJQ7cAj8k",
     "nodes": [
       {
@@ -618,8 +618,8 @@
                 "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
               },
               {
-                "name": "reel",
-                "value": "={{ JSON.stringify({ source: $json.file, width: 576, height: 1024 }) }}"
+                "name": "=reel",
+                "value": "={{ JSON.stringify({ source: $json.file}) }}"
               },
               {
                 "name": "video_category",
@@ -821,10 +821,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version 2d8cc94e",
+    "name": "Version 8e86c933",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-18T12:56:50.183Z",
-    "updatedAt": "2026-12-18T12:57:37.000Z"
+    "createdAt": "2026-12-19T09:49:28.570Z",
+    "updatedAt": "2026-12-19T09:55:23.000Z"
   }
 }
