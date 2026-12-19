@@ -4,9 +4,9 @@
   "active": true,
   "activeVersionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-18T12:56:50.182Z",
+  "updatedAt": "2026-12-19T08:00:41.083Z",
   "isArchived": false,
-  "versionId": "2d8cc94e-abf9-430b-9966-a557123e6e91",
+  "versionId": "43481036-47c9-4487-ae42-50bcfc7cea68",
   "triggerCount": 1,
   "nodes": [
     {
@@ -201,7 +201,7 @@
               "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
             },
             {
-              "name": "reel",
+              "name": "={{ Math.random() < 0.5 ? 'reel' : 'video' }}",
               "value": "={{ JSON.stringify({ source: $json.file, width: 576, height: 1024 }) }}"
             },
             {
