@@ -2,11 +2,11 @@
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
   "active": true,
-  "activeVersionId": "8e86c933-211e-406e-801e-d1f7dfd1c3bf",
+  "activeVersionId": "0809ef50-207a-41e6-8fce-20b2c274a8b7",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-19T09:49:28.564Z",
+  "updatedAt": "2026-12-20T06:07:35.170Z",
   "isArchived": false,
-  "versionId": "8e86c933-211e-406e-801e-d1f7dfd1c3bf",
+  "versionId": "0809ef50-207a-41e6-8fce-20b2c274a8b7",
   "triggerCount": 1,
   "nodes": [
     {
@@ -100,7 +100,7 @@
             },
             {
               "name": "type",
-              "value": "reel"
+              "value": "video"
             },
             {
               "name": "handle",
@@ -423,7 +423,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "8e86c933-211e-406e-801e-d1f7dfd1c3bf",
+    "versionId": "0809ef50-207a-41e6-8fce-20b2c274a8b7",
     "workflowId": "HP1sIamwJQ7cAj8k",
     "nodes": [
       {
@@ -517,7 +517,7 @@
               },
               {
                 "name": "type",
-                "value": "reel"
+                "value": "video"
               },
               {
                 "name": "handle",
@@ -821,10 +821,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version 8e86c933",
+    "name": "Version 0809ef50",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-19T09:49:28.570Z",
-    "updatedAt": "2026-12-19T09:55:23.000Z"
+    "createdAt": "2026-12-20T06:07:35.172Z",
+    "updatedAt": "2026-12-20T06:08:08.000Z"
   }
 }
