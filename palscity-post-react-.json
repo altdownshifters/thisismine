@@ -2,11 +2,11 @@
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
   "active": true,
-  "activeVersionId": "0809ef50-207a-41e6-8fce-20b2c274a8b7",
+  "activeVersionId": "40ce726b-34a0-4e5d-a556-4793bbcacd22",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-20T06:07:35.170Z",
+  "updatedAt": "2026-12-21T07:19:23.728Z",
   "isArchived": false,
-  "versionId": "0809ef50-207a-41e6-8fce-20b2c274a8b7",
+  "versionId": "40ce726b-34a0-4e5d-a556-4793bbcacd22",
   "triggerCount": 1,
   "nodes": [
     {
@@ -42,7 +42,7 @@
         "url": "https://annzw.jojapi.net/getVideo",
         "sendQuery": true,
         "specifyQuery": "json",
-        "jsonQuery": "={\"url\": \"{{ $('Telegram Trigger').item.json.message.text }}\", \"hd\":1}",
+        "jsonQuery": "={\"url\": \"{{ ($('Telegram Trigger').item.json?.message?.text ?? '').split(/\\s+-\\s+/)[0].trim() }}\", \"hd\":1}",
         "sendHeaders": true,
         "specifyHeaders": "json",
         "jsonHeaders": "{\"X-JoJAPI-Key\": \"jk_IRg6GNzL8PAvDLQkgIlrLlTiYK9C4AmY8yvBRhGPsHC4EFazmldGSgraDHUUNcvn\"}",
@@ -201,7 +201,7 @@
               "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
             },
             {
-              "name": "=reel",
+              "name": "={{ ($('Telegram Trigger').item.json?.message?.text ?? '').split(/\\s+-\\s+/)[1]?.trim().toLowerCase() ?? '' }}",
               "value": "={{ JSON.stringify({ source: $json.file}) }}"
             },
             {
@@ -279,7 +279,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "=Video uploading? {{ $json.processing }}",
+        "text": "={{ ($('Telegram Trigger').item.json?.message?.text ?? '').split(/\\s+-\\s+/)[1]?.trim().toLowerCase() ?? '' }} uploading? {{ $json.processing }}",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
@@ -423,7 +423,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "0809ef50-207a-41e6-8fce-20b2c274a8b7",
+    "versionId": "40ce726b-34a0-4e5d-a556-4793bbcacd22",
     "workflowId": "HP1sIamwJQ7cAj8k",
     "nodes": [
       {
@@ -459,7 +459,7 @@
           "url": "https://annzw.jojapi.net/getVideo",
           "sendQuery": true,
           "specifyQuery": "json",
-          "jsonQuery": "={\"url\": \"{{ $('Telegram Trigger').item.json.message.text }}\", \"hd\":1}",
+          "jsonQuery": "={\"url\": \"{{ ($('Telegram Trigger').item.json?.message?.text ?? '').split(/\\s+-\\s+/)[0].trim() }}\", \"hd\":1}",
           "sendHeaders": true,
           "specifyHeaders": "json",
           "jsonHeaders": "{\"X-JoJAPI-Key\": \"jk_IRg6GNzL8PAvDLQkgIlrLlTiYK9C4AmY8yvBRhGPsHC4EFazmldGSgraDHUUNcvn\"}",
@@ -618,7 +618,7 @@
                 "value": "={{ (Math.random() * 180 - 90).toFixed(6) }}"
               },
               {
-                "name": "=reel",
+                "name": "={{ ($('Telegram Trigger').item.json?.message?.text ?? '').split(/\\s+-\\s+/)[1]?.trim().toLowerCase() ?? '' }}",
                 "value": "={{ JSON.stringify({ source: $json.file}) }}"
               },
               {
@@ -696,7 +696,7 @@
       {
         "parameters": {
           "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-          "text": "=Video uploading? {{ $json.processing }}",
+          "text": "={{ ($('Telegram Trigger').item.json?.message?.text ?? '').split(/\\s+-\\s+/)[1]?.trim().toLowerCase() ?? '' }} uploading? {{ $json.processing }}",
           "additionalFields": {}
         },
         "type": "n8n-nodes-base.telegram",
@@ -821,10 +821,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version 0809ef50",
+    "name": "Version 40ce726b",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-20T06:07:35.172Z",
-    "updatedAt": "2026-12-20T06:08:08.000Z"
+    "createdAt": "2026-12-21T07:19:23.729Z",
+    "updatedAt": "2026-12-21T07:22:40.000Z"
   }
 }
