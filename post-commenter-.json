@@ -1,0 +1,32 @@
+{
+  "id": "ACGKWtlpp0GYEpxN",
+  "name": "post-commenter",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-21T08:45:05.609Z",
+  "updatedAt": "2026-12-21T08:45:05.609Z",
+  "isArchived": false,
+  "versionId": "90f11914-7379-42d9-a3d2-bacb0abce74d",
+  "triggerCount": 0,
+  "nodes": [],
+  "connections": {},
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "ACGKWtlpp0GYEpxN",
+      "projectId": "GWjHbV4WVzxYGws4",
+      "createdAt": "2026-12-21T08:45:05.616Z",
+      "updatedAt": "2026-12-21T08:45:05.616Z"
+    }
+  ],
+  "activeVersion": null
+}
