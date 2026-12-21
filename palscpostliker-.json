@@ -2,11 +2,11 @@
   "id": "k1S0kxkA9OGkS2Wr",
   "name": "palscPostLiker",
   "active": true,
-  "activeVersionId": "cc3cd46f-8705-4ffa-a113-3a54e2ca87c4",
+  "activeVersionId": "f681b271-3ee6-4f91-9ba2-89faf9ab0313",
   "createdAt": "2026-12-18T13:06:54.057Z",
-  "updatedAt": "2026-12-19T07:46:32.204Z",
+  "updatedAt": "2026-12-21T07:38:09.335Z",
   "isArchived": false,
-  "versionId": "cc3cd46f-8705-4ffa-a113-3a54e2ca87c4",
+  "versionId": "f681b271-3ee6-4f91-9ba2-89faf9ab0313",
   "triggerCount": 1,
   "nodes": [
     {
@@ -32,7 +32,7 @@
       "typeVersion": 1.4,
       "position": [
         -800,
-        -480
+        -896
       ],
       "id": "2511fa6d-98ae-41a8-bc80-b91eb17f98cf",
       "name": "Call 'palscity'"
@@ -43,7 +43,7 @@
         "url": "https://palscity.com/includes/ajax/posts/reaction.php",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ $json.headers_json }}",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -67,8 +67,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        2112,
-        -480
+        2336,
+        -896
       ],
       "id": "397c747b-acca-4909-ad9e-38b1513d8638",
       "name": "postReact"
@@ -80,8 +80,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        992,
-        -480
+        1216,
+        -896
       ],
       "id": "09d1dc80-2f19-4ff1-8b65-7ce95b13eea7",
       "name": "generatePostNumbers"
@@ -106,8 +106,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1216,
-        -480
+        1440,
+        -896
       ],
       "id": "81bd49e5-ac93-4a26-bfcf-4085e6057297",
       "name": "checkIfLiked"
@@ -141,8 +141,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1440,
-        -480
+        1664,
+        -896
       ],
       "id": "f44bfa80-12d2-4dbc-ae5f-d3792863050f",
       "name": "Liked?"
@@ -155,8 +155,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1664,
-        -480
+        1888,
+        -896
       ],
       "id": "fc372dcc-3659-4cde-8bd9-ad9ac45e40c3",
       "name": "getPostId"
@@ -169,7 +169,7 @@
       "typeVersion": 2,
       "position": [
         -352,
-        -480
+        -896
       ],
       "id": "4a8c8a7f-1521-418c-9430-5436042b748c",
       "name": "getGuid"
@@ -182,7 +182,7 @@
       "typeVersion": 2,
       "position": [
         -576,
-        -480
+        -896
       ],
       "id": "6a3566be-0f35-4f50-8487-cc80d0bbbd90",
       "name": "getSecret"
@@ -199,7 +199,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        16,
+        320,
         -976
       ],
       "id": "e3b1bfc7-b09f-4818-bb0e-2da077b0ab81",
@@ -220,7 +220,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        192,
+        544,
         -976
       ],
       "id": "1e82432f-62b7-4bd9-8f4a-e5461892406d",
@@ -297,7 +297,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        416,
+        768,
         -976
       ],
       "id": "083cfc03-6948-49c5-9b08-a069f9fed9f8",
@@ -315,7 +315,7 @@
       "typeVersion": 4.5,
       "position": [
         -128,
-        -496
+        -896
       ],
       "id": "4837b7c8-b143-4bb9-b5a8-a58cf14d8e01",
       "name": "freeQoute"
@@ -335,7 +335,7 @@
       "typeVersion": 1.4,
       "position": [
         -1024,
-        -480
+        -896
       ],
       "id": "6c8ac162-ae30-4b73-bee8-8713f7393b35",
       "name": "Schedule Trigger"
@@ -357,13 +357,14 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": true
         },
+        "mode": "each",
         "options": {}
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        1888,
-        -480
+        2048,
+        -1136
       ],
       "id": "55e0d616-bfa3-4fae-afbf-59a94ed6b606",
       "name": "Call 'palscity'1"
@@ -397,7 +398,7 @@
       "typeVersion": 2.4,
       "position": [
         96,
-        -496
+        -896
       ],
       "id": "d5f04622-2299-4c9b-9b65-f499386790f3",
       "name": "If"
@@ -409,8 +410,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        672,
-        -560
+        992,
+        -896
       ],
       "id": "0a268bf4-ce2f-4615-af05-30b527367c40",
       "name": "Code in JavaScript"
@@ -466,7 +467,7 @@
       "main": [
         [
           {
-            "node": "Call 'palscity'1",
+            "node": "postReact",
             "type": "main",
             "index": 0
           }
@@ -558,13 +559,7 @@
     },
     "Call 'palscity'1": {
       "main": [
-        [
-          {
-            "node": "postReact",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "If": {
@@ -625,7 +620,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "cc3cd46f-8705-4ffa-a113-3a54e2ca87c4",
+    "versionId": "f681b271-3ee6-4f91-9ba2-89faf9ab0313",
     "workflowId": "k1S0kxkA9OGkS2Wr",
     "nodes": [
       {
@@ -651,7 +646,7 @@
         "typeVersion": 1.4,
         "position": [
           -800,
-          -480
+          -896
         ],
         "id": "2511fa6d-98ae-41a8-bc80-b91eb17f98cf",
         "name": "Call 'palscity'"
@@ -662,7 +657,7 @@
           "url": "https://palscity.com/includes/ajax/posts/reaction.php",
           "sendHeaders": true,
           "specifyHeaders": "json",
-          "jsonHeaders": "={{ $json.headers_json }}",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
           "sendBody": true,
           "contentType": "multipart-form-data",
           "bodyParameters": {
@@ -686,8 +681,8 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          2112,
-          -480
+          2336,
+          -896
         ],
         "id": "397c747b-acca-4909-ad9e-38b1513d8638",
         "name": "postReact"
@@ -699,8 +694,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          992,
-          -480
+          1216,
+          -896
         ],
         "id": "09d1dc80-2f19-4ff1-8b65-7ce95b13eea7",
         "name": "generatePostNumbers"
@@ -725,8 +720,8 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          1216,
-          -480
+          1440,
+          -896
         ],
         "id": "81bd49e5-ac93-4a26-bfcf-4085e6057297",
         "name": "checkIfLiked"
@@ -760,8 +755,8 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.4,
         "position": [
-          1440,
-          -480
+          1664,
+          -896
         ],
         "id": "f44bfa80-12d2-4dbc-ae5f-d3792863050f",
         "name": "Liked?"
@@ -774,8 +769,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          1664,
-          -480
+          1888,
+          -896
         ],
         "id": "fc372dcc-3659-4cde-8bd9-ad9ac45e40c3",
         "name": "getPostId"
@@ -788,7 +783,7 @@
         "typeVersion": 2,
         "position": [
           -352,
-          -480
+          -896
         ],
         "id": "4a8c8a7f-1521-418c-9430-5436042b748c",
         "name": "getGuid"
@@ -801,7 +796,7 @@
         "typeVersion": 2,
         "position": [
           -576,
-          -480
+          -896
         ],
         "id": "6a3566be-0f35-4f50-8487-cc80d0bbbd90",
         "name": "getSecret"
@@ -818,7 +813,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          16,
+          320,
           -976
         ],
         "id": "e3b1bfc7-b09f-4818-bb0e-2da077b0ab81",
@@ -839,7 +834,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          192,
+          544,
           -976
         ],
         "id": "1e82432f-62b7-4bd9-8f4a-e5461892406d",
@@ -916,7 +911,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          416,
+          768,
           -976
         ],
         "id": "083cfc03-6948-49c5-9b08-a069f9fed9f8",
@@ -934,7 +929,7 @@
         "typeVersion": 4.5,
         "position": [
           -128,
-          -496
+          -896
         ],
         "id": "4837b7c8-b143-4bb9-b5a8-a58cf14d8e01",
         "name": "freeQoute"
@@ -954,7 +949,7 @@
         "typeVersion": 1.4,
         "position": [
           -1024,
-          -480
+          -896
         ],
         "id": "6c8ac162-ae30-4b73-bee8-8713f7393b35",
         "name": "Schedule Trigger"
@@ -976,13 +971,14 @@
             "attemptToConvertTypes": false,
             "convertFieldsToString": true
           },
+          "mode": "each",
           "options": {}
         },
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.4,
         "position": [
-          1888,
-          -480
+          2048,
+          -1136
         ],
         "id": "55e0d616-bfa3-4fae-afbf-59a94ed6b606",
         "name": "Call 'palscity'1"
@@ -1016,7 +1012,7 @@
         "typeVersion": 2.4,
         "position": [
           96,
-          -496
+          -896
         ],
         "id": "d5f04622-2299-4c9b-9b65-f499386790f3",
         "name": "If"
@@ -1028,8 +1024,8 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          672,
-          -560
+          992,
+          -896
         ],
         "id": "0a268bf4-ce2f-4615-af05-30b527367c40",
         "name": "Code in JavaScript"
@@ -1085,7 +1081,7 @@
         "main": [
           [
             {
-              "node": "Call 'palscity'1",
+              "node": "postReact",
               "type": "main",
               "index": 0
             }
@@ -1177,13 +1173,7 @@
       },
       "Call 'palscity'1": {
         "main": [
-          [
-            {
-              "node": "postReact",
-              "type": "main",
-              "index": 0
-            }
-          ]
+          []
         ]
       },
       "If": {
@@ -1218,10 +1208,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version cc3cd46f",
+    "name": "Version f681b271",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-19T07:46:32.205Z",
-    "updatedAt": "2026-12-19T07:46:35.000Z"
+    "createdAt": "2026-12-21T07:38:09.337Z",
+    "updatedAt": "2026-12-21T07:50:41.000Z"
   }
 }
