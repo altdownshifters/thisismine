@@ -2,11 +2,11 @@
   "id": "HP1sIamwJQ7cAj8k",
   "name": "palscity-post-react",
   "active": true,
-  "activeVersionId": "40ce726b-34a0-4e5d-a556-4793bbcacd22",
+  "activeVersionId": "e6acab76-393a-43ab-a5bc-6136e87ee0e0",
   "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-21T07:19:23.728Z",
+  "updatedAt": "2026-12-21T08:43:18.187Z",
   "isArchived": false,
-  "versionId": "40ce726b-34a0-4e5d-a556-4793bbcacd22",
+  "versionId": "e6acab76-393a-43ab-a5bc-6136e87ee0e0",
   "triggerCount": 1,
   "nodes": [
     {
@@ -206,7 +206,7 @@
             },
             {
               "name": "video_category",
-              "value": "={{ Math.floor(Math.random() * 2) + 1 }}"
+              "value": "=1"
             },
             {
               "name": "is_anonymous",
@@ -423,7 +423,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "40ce726b-34a0-4e5d-a556-4793bbcacd22",
+    "versionId": "e6acab76-393a-43ab-a5bc-6136e87ee0e0",
     "workflowId": "HP1sIamwJQ7cAj8k",
     "nodes": [
       {
@@ -623,7 +623,7 @@
               },
               {
                 "name": "video_category",
-                "value": "={{ Math.floor(Math.random() * 2) + 1 }}"
+                "value": "=1"
               },
               {
                 "name": "is_anonymous",
@@ -821,10 +821,10 @@
     },
     "nodeGroups": [],
     "authors": "Patel kush",
-    "name": "Version 40ce726b",
+    "name": "Version e6acab76",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-21T07:19:23.729Z",
-    "updatedAt": "2026-12-21T07:22:40.000Z"
+    "createdAt": "2026-12-21T08:43:18.189Z",
+    "updatedAt": "2026-12-21T08:43:23.000Z"
   }
 }
