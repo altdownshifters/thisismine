@@ -1,13 +1,13 @@
 {
-  "id": "7W73QEzpG6l4gndk",
+  "id": "5nS7p8QI4jQDrKeI",
   "name": "backup",
-  "active": true,
-  "activeVersionId": "b65a0176-ef86-4b52-baab-151c08c42724",
-  "createdAt": "2026-12-17T06:04:33.436Z",
-  "updatedAt": "2026-12-17T06:18:05.062Z",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-22T21:14:16.784Z",
+  "updatedAt": "2026-12-22T21:31:05.048Z",
   "isArchived": false,
-  "versionId": "b65a0176-ef86-4b52-baab-151c08c42724",
-  "triggerCount": 1,
+  "versionId": "f7293598-4c85-46ae-b40b-5ddc1717c39f",
+  "triggerCount": 0,
   "nodes": [
     {
       "parameters": {
@@ -20,7 +20,7 @@
           ]
         }
       },
-      "id": "22897e1b-706e-4616-9100-509960d2da07",
+      "id": "378984f1-a387-484c-aabe-af29f72de267",
       "name": "Schedule Trigger",
       "type": "n8n-nodes-base.scheduleTrigger",
       "position": [
@@ -34,7 +34,7 @@
         "filters": {},
         "requestOptions": {}
       },
-      "id": "cc366ffa-dfb5-4c58-8b8d-d7035a5a0730",
+      "id": "b12bf2fe-833c-4d7b-bf1e-c075428e8986",
       "name": "Retrieve workflows",
       "type": "n8n-nodes-base.n8n",
       "position": [
@@ -44,7 +44,7 @@
       "typeVersion": 1,
       "credentials": {
         "n8nApi": {
-          "id": "ygt2n5WPXw7CHxcA",
+          "id": "jnbNlCfXRAuX9MeI",
           "name": "n8n account"
         }
       }
@@ -60,7 +60,7 @@
         },
         "options": {}
       },
-      "id": "26e56acf-db99-43ac-8186-72a4a7bf988f",
+      "id": "f5b57fdc-37fa-44b0-8364-752e1774b2fa",
       "name": "Aggregate",
       "type": "n8n-nodes-base.aggregate",
       "position": [
@@ -87,19 +87,19 @@
         },
         "filePath": "="
       },
-      "id": "86d2dd4c-514d-4504-a783-5847ab59b5f8",
+      "id": "026d0159-87b5-4174-8b8a-26e9d0a661ae",
       "name": "List files from repo",
       "type": "n8n-nodes-base.github",
       "position": [
         -496,
         0
       ],
-      "webhookId": "e50d2075-0b11-4d0b-8569-b49aad3779ec",
+      "webhookId": "b6b70805-03dc-480f-b96a-7db9c312ee27",
       "typeVersion": 1,
       "alwaysOutputData": true,
       "credentials": {
         "githubApi": {
-          "id": "KUvsU3VISTp8TWi6",
+          "id": "tRpagr4TpTtBs09B",
           "name": "GitHub account"
         }
       }
@@ -120,22 +120,22 @@
           "cachedResultName": "thisismine",
           "cachedResultUrl": "https://github.com/altdownshifters/thisismine"
         },
-        "filePath": "={{ $('Retrieve workflows').item.json.name.replace(/\\s+/g, '-').toLowerCase() }}-{{ $('Retrieve workflows').item.json.tags[0].name }}.json",
+        "filePath": "={{ $('Retrieve workflows').item.json.name.replace(/\\s+/g, '-').toLowerCase() }}-.json",
         "fileContent": "={{ $('To base64').item.json.data }}",
         "commitMessage": "=backup-{{ $('Commit date & file name').item.json.commitDate }}"
       },
-      "id": "a511a37f-f0f7-43a0-9145-20c9150aba3b",
+      "id": "6612c790-e5d9-4b6c-8d2e-4f52046e0cd6",
       "name": "Update file",
       "type": "n8n-nodes-base.github",
       "position": [
         624,
         -80
       ],
-      "webhookId": "b1d8e669-238b-41c6-a540-6c7dd8d84fd2",
+      "webhookId": "7d1b3751-7899-4c30-b4bb-d9872c9f3699",
       "typeVersion": 1,
       "credentials": {
         "githubApi": {
-          "id": "KUvsU3VISTp8TWi6",
+          "id": "tRpagr4TpTtBs09B",
           "name": "GitHub account"
         }
       }
@@ -159,18 +159,18 @@
         "fileContent": "={{ $('To base64').item.json.data }}",
         "commitMessage": "=backup-{{ $node['Commit date & file name'].json.commitDate }}"
       },
-      "id": "5c74a67e-824f-4ebb-8265-1ddfef8cab29",
+      "id": "3fc593ab-4230-4696-a5f6-6c69f0924bc2",
       "name": "Upload file",
       "type": "n8n-nodes-base.github",
       "position": [
         624,
         80
       ],
-      "webhookId": "b1b800be-3d63-447e-905d-2c3087b9a03e",
+      "webhookId": "3dcaac9d-3f3f-43c7-a7b1-d6570cfb828a",
       "typeVersion": 1,
       "credentials": {
         "githubApi": {
-          "id": "KUvsU3VISTp8TWi6",
+          "id": "tRpagr4TpTtBs09B",
           "name": "GitHub account"
         }
       }
@@ -187,7 +187,7 @@
           ]
         }
       },
-      "id": "eca9f5bf-a47c-4448-afd4-d8772cab7e36",
+      "id": "7f17bcfb-b7c1-491c-9efd-964d5bbb5499",
       "name": "Check if file exists",
       "type": "n8n-nodes-base.if",
       "position": [
@@ -204,7 +204,7 @@
           "format": true
         }
       },
-      "id": "823d681b-be6d-42fd-9a97-639c4b9aa57e",
+      "id": "29c95472-026f-429a-b78d-dc2e9ab3eab5",
       "name": "Json file",
       "type": "n8n-nodes-base.convertToFile",
       "position": [
@@ -218,7 +218,7 @@
         "operation": "binaryToPropery",
         "options": {}
       },
-      "id": "be706ca3-aad3-440d-aa93-c2c40d23c545",
+      "id": "80c8bca0-26d4-46f1-8575-26d1a95ab6e3",
       "name": "To base64",
       "type": "n8n-nodes-base.extractFromFile",
       "position": [
@@ -234,7 +234,7 @@
         "width": 300,
         "color": 5
       },
-      "id": "e0f783cf-f3cb-4610-b708-eef66aaf5a9e",
+      "id": "92c20eae-9fde-46ba-b0e6-c8c9f075ab4b",
       "name": "Sticky Note1",
       "type": "n8n-nodes-base.stickyNote",
       "position": [
@@ -263,7 +263,7 @@
         },
         "options": {}
       },
-      "id": "0c942838-f611-4d89-bc20-a75b784f7d8c",
+      "id": "893c3f48-6bfb-45ec-96a4-208ad25ae412",
       "name": "Commit date & file name",
       "type": "n8n-nodes-base.set",
       "position": [
@@ -279,7 +279,7 @@
         "width": 460,
         "color": 3
       },
-      "id": "a44aedfa-82b2-4387-9bb8-dd1149e0f20a",
+      "id": "83ced2c6-6669-422a-8408-690ee6a75c03",
       "name": "Sticky Note2",
       "type": "n8n-nodes-base.stickyNote",
       "position": [
@@ -295,7 +295,7 @@
         "width": 460,
         "color": 4
       },
-      "id": "31caf578-a46e-4264-8a47-00d784cf0d47",
+      "id": "6096787e-ad2f-4385-9f71-a0d1a25eb3fd",
       "name": "Sticky Note3",
       "type": "n8n-nodes-base.stickyNote",
       "position": [
@@ -407,16 +407,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "staticData": {
-    "node:Schedule Trigger": {
-      "recurrenceRules": [
-        null
-      ],
-      "recurrenceRuleSignatures": [
-        "hours:4"
-      ]
-    }
-  },
+  "staticData": null,
   "pinData": {},
   "meta": {
     "templateCredsSetupCompleted": true
@@ -425,415 +416,11 @@
   "shared": [
     {
       "role": "workflow:owner",
-      "workflowId": "7W73QEzpG6l4gndk",
-      "projectId": "GWjHbV4WVzxYGws4",
-      "createdAt": "2026-12-17T06:04:33.439Z",
-      "updatedAt": "2026-12-17T06:04:33.439Z"
+      "workflowId": "5nS7p8QI4jQDrKeI",
+      "projectId": "rRIJrpdlaY0Sprte",
+      "createdAt": "2026-12-22T21:14:16.787Z",
+      "updatedAt": "2026-12-22T21:14:16.787Z"
     }
   ],
-  "activeVersion": {
-    "versionId": "b65a0176-ef86-4b52-baab-151c08c42724",
-    "workflowId": "7W73QEzpG6l4gndk",
-    "nodes": [
-      {
-        "parameters": {
-          "rule": {
-            "interval": [
-              {
-                "field": "hours",
-                "hoursInterval": 4
-              }
-            ]
-          }
-        },
-        "id": "22897e1b-706e-4616-9100-509960d2da07",
-        "name": "Schedule Trigger",
-        "type": "n8n-nodes-base.scheduleTrigger",
-        "position": [
-          -656,
-          0
-        ],
-        "typeVersion": 1.2
-      },
-      {
-        "parameters": {
-          "filters": {},
-          "requestOptions": {}
-        },
-        "id": "cc366ffa-dfb5-4c58-8b8d-d7035a5a0730",
-        "name": "Retrieve workflows",
-        "type": "n8n-nodes-base.n8n",
-        "position": [
-          -176,
-          0
-        ],
-        "typeVersion": 1,
-        "credentials": {
-          "n8nApi": {
-            "id": "ygt2n5WPXw7CHxcA",
-            "name": "n8n account"
-          }
-        }
-      },
-      {
-        "parameters": {
-          "fieldsToAggregate": {
-            "fieldToAggregate": [
-              {
-                "fieldToAggregate": "name"
-              }
-            ]
-          },
-          "options": {}
-        },
-        "id": "26e56acf-db99-43ac-8186-72a4a7bf988f",
-        "name": "Aggregate",
-        "type": "n8n-nodes-base.aggregate",
-        "position": [
-          -336,
-          0
-        ],
-        "typeVersion": 1
-      },
-      {
-        "parameters": {
-          "resource": "file",
-          "operation": "list",
-          "owner": {
-            "__rl": true,
-            "value": "altdownshifters",
-            "mode": "name"
-          },
-          "repository": {
-            "__rl": true,
-            "value": "thisismine",
-            "mode": "list",
-            "cachedResultName": "thisismine",
-            "cachedResultUrl": "https://github.com/altdownshifters/thisismine"
-          },
-          "filePath": "="
-        },
-        "id": "86d2dd4c-514d-4504-a783-5847ab59b5f8",
-        "name": "List files from repo",
-        "type": "n8n-nodes-base.github",
-        "position": [
-          -496,
-          0
-        ],
-        "webhookId": "e50d2075-0b11-4d0b-8569-b49aad3779ec",
-        "typeVersion": 1,
-        "alwaysOutputData": true,
-        "credentials": {
-          "githubApi": {
-            "id": "KUvsU3VISTp8TWi6",
-            "name": "GitHub account"
-          }
-        }
-      },
-      {
-        "parameters": {
-          "resource": "file",
-          "operation": "edit",
-          "owner": {
-            "__rl": true,
-            "value": "altdownshifters",
-            "mode": "name"
-          },
-          "repository": {
-            "__rl": true,
-            "value": "thisismine",
-            "mode": "list",
-            "cachedResultName": "thisismine",
-            "cachedResultUrl": "https://github.com/altdownshifters/thisismine"
-          },
-          "filePath": "={{ $('Retrieve workflows').item.json.name.replace(/\\s+/g, '-').toLowerCase() }}-{{ $('Retrieve workflows').item.json.tags[0].name }}.json",
-          "fileContent": "={{ $('To base64').item.json.data }}",
-          "commitMessage": "=backup-{{ $('Commit date & file name').item.json.commitDate }}"
-        },
-        "id": "a511a37f-f0f7-43a0-9145-20c9150aba3b",
-        "name": "Update file",
-        "type": "n8n-nodes-base.github",
-        "position": [
-          624,
-          -80
-        ],
-        "webhookId": "b1d8e669-238b-41c6-a540-6c7dd8d84fd2",
-        "typeVersion": 1,
-        "credentials": {
-          "githubApi": {
-            "id": "KUvsU3VISTp8TWi6",
-            "name": "GitHub account"
-          }
-        }
-      },
-      {
-        "parameters": {
-          "resource": "file",
-          "owner": {
-            "__rl": true,
-            "value": "altdownshifters",
-            "mode": "name"
-          },
-          "repository": {
-            "__rl": true,
-            "value": "thisismine",
-            "mode": "list",
-            "cachedResultName": "thisismine",
-            "cachedResultUrl": "https://github.com/altdownshifters/thisismine"
-          },
-          "filePath": "={{ $('Retrieve workflows').item.json.name.replace(/\\s+/g, '-').toLowerCase() }}-{{ $('Retrieve workflows').item.json.tags[0].name }}.json",
-          "fileContent": "={{ $('To base64').item.json.data }}",
-          "commitMessage": "=backup-{{ $node['Commit date & file name'].json.commitDate }}"
-        },
-        "id": "5c74a67e-824f-4ebb-8265-1ddfef8cab29",
-        "name": "Upload file",
-        "type": "n8n-nodes-base.github",
-        "position": [
-          624,
-          80
-        ],
-        "webhookId": "b1b800be-3d63-447e-905d-2c3087b9a03e",
-        "typeVersion": 1,
-        "credentials": {
-          "githubApi": {
-            "id": "KUvsU3VISTp8TWi6",
-            "name": "GitHub account"
-          }
-        }
-      },
-      {
-        "parameters": {
-          "conditions": {
-            "string": [
-              {
-                "value1": "={{ $('Aggregate').item.json.name }}",
-                "operation": "contains",
-                "value2": "={{ $('Retrieve workflows').item.json.name.replace(/\\s+/g, '-').toLowerCase() }}-{{ $('Retrieve workflows').item.json.tags[0].name }}.json"
-              }
-            ]
-          }
-        },
-        "id": "eca9f5bf-a47c-4448-afd4-d8772cab7e36",
-        "name": "Check if file exists",
-        "type": "n8n-nodes-base.if",
-        "position": [
-          464,
-          0
-        ],
-        "typeVersion": 1
-      },
-      {
-        "parameters": {
-          "operation": "toJson",
-          "mode": "each",
-          "options": {
-            "format": true
-          }
-        },
-        "id": "823d681b-be6d-42fd-9a97-639c4b9aa57e",
-        "name": "Json file",
-        "type": "n8n-nodes-base.convertToFile",
-        "position": [
-          -16,
-          0
-        ],
-        "typeVersion": 1.1
-      },
-      {
-        "parameters": {
-          "operation": "binaryToPropery",
-          "options": {}
-        },
-        "id": "be706ca3-aad3-440d-aa93-c2c40d23c545",
-        "name": "To base64",
-        "type": "n8n-nodes-base.extractFromFile",
-        "position": [
-          144,
-          0
-        ],
-        "typeVersion": 1
-      },
-      {
-        "parameters": {
-          "content": "### Retrieve previous file names from Github",
-          "height": 380,
-          "width": 300,
-          "color": 5
-        },
-        "id": "e0f783cf-f3cb-4610-b708-eef66aaf5a9e",
-        "name": "Sticky Note1",
-        "type": "n8n-nodes-base.stickyNote",
-        "position": [
-          -512,
-          -144
-        ],
-        "typeVersion": 1
-      },
-      {
-        "parameters": {
-          "assignments": {
-            "assignments": [
-              {
-                "id": "fe4a36ef-9f04-40e3-99bd-cc517a49b440",
-                "name": "commitDate",
-                "type": "string",
-                "value": "={{ $now.format('dd-MM-yyyy/H:mm') }}"
-              },
-              {
-                "id": "b0fe1bcc-e79c-4a6b-b8b4-44222c8bf4e8",
-                "name": "fileName",
-                "type": "string",
-                "value": "={{ $('Retrieve workflows').item.json.name.replace(/\\s+/g, '-').toLowerCase() }}-{{ $('Retrieve workflows').item.json.tags[0].name }}.json"
-              }
-            ]
-          },
-          "options": {}
-        },
-        "id": "0c942838-f611-4d89-bc20-a75b784f7d8c",
-        "name": "Commit date & file name",
-        "type": "n8n-nodes-base.set",
-        "position": [
-          304,
-          0
-        ],
-        "typeVersion": 3.4
-      },
-      {
-        "parameters": {
-          "content": "### Retrieve and process workflows from n8n",
-          "height": 380,
-          "width": 460,
-          "color": 3
-        },
-        "id": "a44aedfa-82b2-4387-9bb8-dd1149e0f20a",
-        "name": "Sticky Note2",
-        "type": "n8n-nodes-base.stickyNote",
-        "position": [
-          -192,
-          -144
-        ],
-        "typeVersion": 1
-      },
-      {
-        "parameters": {
-          "content": "### Commit + edit/create files if needed",
-          "height": 380,
-          "width": 460,
-          "color": 4
-        },
-        "id": "31caf578-a46e-4264-8a47-00d784cf0d47",
-        "name": "Sticky Note3",
-        "type": "n8n-nodes-base.stickyNote",
-        "position": [
-          288,
-          -144
-        ],
-        "typeVersion": 1
-      }
-    ],
-    "connections": {
-      "Aggregate": {
-        "main": [
-          [
-            {
-              "node": "Retrieve workflows",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "Json file": {
-        "main": [
-          [
-            {
-              "node": "To base64",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "To base64": {
-        "main": [
-          [
-            {
-              "node": "Commit date & file name",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "Schedule Trigger": {
-        "main": [
-          [
-            {
-              "node": "List files from repo",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "Retrieve workflows": {
-        "main": [
-          [
-            {
-              "node": "Json file",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "Check if file exists": {
-        "main": [
-          [
-            {
-              "node": "Update file",
-              "type": "main",
-              "index": 0
-            }
-          ],
-          [
-            {
-              "node": "Upload file",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "List files from repo": {
-        "main": [
-          [
-            {
-              "node": "Aggregate",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      },
-      "Commit date & file name": {
-        "main": [
-          [
-            {
-              "node": "Check if file exists",
-              "type": "main",
-              "index": 0
-            }
-          ]
-        ]
-      }
-    },
-    "nodeGroups": [],
-    "authors": "Patel kush",
-    "name": "Version b65a0176",
-    "description": "",
-    "autosaved": false,
-    "createdAt": "2026-12-17T06:18:05.063Z",
-    "updatedAt": "2026-12-17T06:18:17.000Z"
-  }
+  "activeVersion": null
 }
