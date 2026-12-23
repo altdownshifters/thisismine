@@ -2,13 +2,124 @@
   "id": "cOCOIDeWyGQSL5xy",
   "name": "palscPostLiker",
   "active": true,
-  "activeVersionId": "8a2afc32-0529-44ad-9a5c-07cab5979b27",
+  "activeVersionId": "43245545-84ce-401a-9d72-819fbe29809f",
   "createdAt": "2026-12-23T07:06:36.845Z",
-  "updatedAt": "2026-12-23T11:51:08.356Z",
+  "updatedAt": "2026-12-23T20:31:13.565Z",
   "isArchived": false,
-  "versionId": "8a2afc32-0529-44ad-9a5c-07cab5979b27",
+  "versionId": "43245545-84ce-401a-9d72-819fbe29809f",
   "triggerCount": 1,
   "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://palscity.com/includes/ajax/data/upload.php",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'2').item.json.headers_json }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "secret",
+              "value": "={{ $('getGuid1').item.json.secret }}"
+            },
+            {
+              "name": "type",
+              "value": "photos"
+            },
+            {
+              "name": "handle",
+              "value": "publisher"
+            },
+            {
+              "name": "multiple",
+              "value": "true"
+            },
+            {
+              "name": "item_upload",
+              "value": "true"
+            },
+            {
+              "name": "name",
+              "value": "=palscity.jpg"
+            },
+            {
+              "name": "guid",
+              "value": "={{ $('getGuid1').item.json.guid }}"
+            },
+            {
+              "name": "chunkIndex",
+              "value": "0"
+            },
+            {
+              "name": "totalChunks",
+              "value": "1"
+            },
+            {
+              "name": "fileIndex",
+              "value": "0"
+            },
+            {
+              "name": "totalFiles",
+              "value": "1"
+            },
+            {
+              "name": "blur",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -384,
+        256
+      ],
+      "id": "84abeade-0d5c-40df-a368-2c1ca4f9c897",
+      "name": "uploadImageToPalscity"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2c6abea3-08d8-453b-9478-3037124ea710",
+              "leftValue": "={{ String(Math.random() < 0.3) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -832,
+        336
+      ],
+      "id": "ef2abd56-59e5-416e-935b-93c2b1652b47",
+      "name": "If"
+    },
     {
       "parameters": {
         "workflowId": {
@@ -31,11 +142,11 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        -1360,
-        -80
+        -1728,
+        336
       ],
-      "id": "14caceae-9d4b-4d28-b133-ec117e1aac74",
-      "name": "Call 'palscity'"
+      "id": "09ea7a3e-b016-49bb-88ea-ec4e50043f1b",
+      "name": "Call 'palscity'2"
     },
     {
       "parameters": {
@@ -43,7 +154,7 @@
         "url": "https://palscity.com/includes/ajax/posts/reaction.php",
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'2').item.json.headers_json }}",
         "sendBody": true,
         "contentType": "multipart-form-data",
         "bodyParameters": {
@@ -58,7 +169,7 @@
             },
             {
               "name": "id",
-              "value": "={{ $('getPostId').item.json.post_id }}"
+              "value": "={{ $('getPostId1').item.json.post_id }}"
             }
           ]
         },
@@ -67,25 +178,24 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        656,
-        -80
+        960,
+        336
       ],
-      "id": "f833feb9-9ae2-49f8-8e1a-38d4de608960",
-      "name": "postReact",
-      "onError": "continueRegularOutput"
+      "id": "7d08d3d0-a8e9-4aaf-9aa6-dc9a55ad9786",
+      "name": "postReact1"
     },
     {
       "parameters": {
-        "jsCode": "const input = $input.first().json.body.post_id\nconst end = Number(input ?? 5043)-1;\nconst count = 17;\nconst rangeSize =1000; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
+        "jsCode": "const input = $input.first().json.body.post_id\nconst end = Number(input ?? 5043)-1;\nconst count = 17;\nconst rangeSize =1500; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -240,
-        -80
+        64,
+        336
       ],
-      "id": "cc0bc490-a5e1-4482-b56b-336a1599d58e",
-      "name": "generatePostNumbers"
+      "id": "b2b5d191-86b4-4256-8fb8-1bf3b363705c",
+      "name": "generatePostNumbers1"
     },
     {
       "parameters": {
@@ -101,17 +211,17 @@
         },
         "sendHeaders": true,
         "specifyHeaders": "json",
-        "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+        "jsonHeaders": "={{ $('Call \\'palscity\\'2').item.json.headers_json }}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -16,
-        -80
+        288,
+        336
       ],
-      "id": "4eecb083-b78f-4012-86b8-d0ea66d8662c",
-      "name": "checkIfLiked"
+      "id": "f4d4e0f3-4ab4-4d39-aa09-a42aaec4c1cb",
+      "name": "checkIfLiked1"
     },
     {
       "parameters": {
@@ -142,11 +252,11 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        208,
-        -80
+        512,
+        336
       ],
-      "id": "56ab4db4-5e4c-46a9-9b50-31927b97cce3",
-      "name": "Liked?"
+      "id": "4d12e08f-21c0-4fe0-8e3b-b006c3eeb27a",
+      "name": "Liked?1"
     },
     {
       "parameters": {
@@ -156,11 +266,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        432,
-        -80
+        736,
+        336
       ],
-      "id": "d1d67fad-39ea-4fa0-ba25-f7c70af09d59",
-      "name": "getPostId"
+      "id": "dc775e46-7ff9-4c39-afc3-a613dc1c2789",
+      "name": "getPostId1"
     },
     {
       "parameters": {
@@ -169,11 +279,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -912,
-        -80
+        -1280,
+        336
       ],
-      "id": "929330f8-3c82-498d-aa1c-7ffd3f072455",
-      "name": "getGuid"
+      "id": "315eb74f-d031-4da7-a7a2-6176e90429fc",
+      "name": "getGuid1"
     },
     {
       "parameters": {
@@ -182,11 +292,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1136,
-        -80
+        -1504,
+        336
       ],
-      "id": "8668fd2d-1ef7-40ac-ba2b-ed4293862c8f",
-      "name": "getSecret"
+      "id": "a7d928be-7d1e-4191-aa80-512964c0abb6",
+      "name": "getSecret1"
     },
     {
       "parameters": {
@@ -199,11 +309,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -688,
-        -80
+        -1056,
+        336
       ],
-      "id": "c5a0235d-60c1-4b8d-9c86-b4b74f0dcf3f",
-      "name": "freeQoute"
+      "id": "d9b6e72d-7b73-489e-a5c8-2d7a0812cfd9",
+      "name": "freeQoute1"
     },
     {
       "parameters": {
@@ -211,7 +321,7 @@
           "interval": [
             {
               "field": "minutes",
-              "minutesInterval": 27
+              "minutesInterval": 33
             }
           ]
         }
@@ -219,174 +329,199 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
       "position": [
-        -1584,
-        -80
+        -1952,
+        336
       ],
-      "id": "be0964b7-669c-45f9-b21a-8e92400dee10",
-      "name": "Schedule Trigger"
+      "id": "14d25213-45df-4892-a7cc-82ada224e336",
+      "name": "Schedule Trigger1"
     },
     {
       "parameters": {
-        "workflowId": {
-          "__rl": true,
-          "value": "Gp4zC6XceX2Skmpw",
-          "mode": "list",
-          "cachedResultUrl": "/workflow/Gp4zC6XceX2Skmpw",
-          "cachedResultName": "palscity"
-        },
-        "workflowInputs": {
-          "mappingMode": "defineBelow",
-          "value": {},
-          "matchingColumns": [],
-          "schema": [],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "mode": "each",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.4,
-      "position": [
-        -1584,
-        -304
-      ],
-      "id": "dea1a544-602c-489f-8d9e-db8cef6d4737",
-      "name": "Call 'palscity'1"
-    },
-    {
-      "parameters": {
-        "jsCode": "const row = $input.item.json || {};\n\n// 1. Headers from Call 'palscity'\nlet rawHeaders;\ntry {\n  rawHeaders = $('Call \\'palscity\\'').item.json?.headers_json;\n} catch {\n  rawHeaders = row.headers_json;\n}\n\nlet headers = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  headers = JSON.parse(rawHeaders);\n  if (typeof headers === 'string') headers = JSON.parse(headers);\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  headers = { ...rawHeaders };\n}\n\nfor (const key of Object.keys(headers)) {\n  const lower = key.toLowerCase();\n  if (\n    lower === 'content-length' ||\n    lower === 'content-type' ||\n    lower === 'host' ||\n    lower === 'accept-encoding'\n  ) {\n    delete headers[key];\n  }\n}\n\n// 2. Check uploadImageToPalscity\nlet uploadedSource = null;\ntry {\n  const s = $('uploadImageToPalscity').item.json?.files?.[0]?.source;\n  if (s) uploadedSource = String(s);\n} catch {\n  uploadedSource = null;\n}\n\n// 3. Check If quote\nlet quote = '';\ntry {\n  quote = $('freeQoute').item.json?.data?.quote ?? '';\n} catch {\n  quote = '';\n}\n\n// 4. Form fields (omit photos & photo_order when not uploaded)\nconst fields = {\n  handle: 'me',\n  photo_layout: 'classic',\n  latitude: (Math.random() * 180 - 90).toFixed(6),\n  longitude: (Math.random() * 180 - 90).toFixed(6),\n  video_category: String(Math.floor(Math.random() * 2) + 1),\n  is_anonymous: 'false',\n  is_schedule: 'false',\n  for_adult: 'false',\n  tips_enabled: 'true',\n  for_subscriptions: 'false',\n  is_paid: 'false',\n  is_paid_locked: 'false',\n  is_collaborative: 'false',\n};\n\n// if (uploadedSource) {\n//   fields.photos = JSON.stringify({\n//     [uploadedSource]: { source: uploadedSource, blur: 0 },\n//   });\n//   fields.photo_order = JSON.stringify([uploadedSource]);\n// }\nif (uploadedSource) {\n  fields.photos = JSON.stringify({\n    [uploadedSource]: { source: uploadedSource, blur: 0 },\n  });\n  fields.photo_order = JSON.stringify([uploadedSource]);\n} else {\n  fields.message = String(quote);\n}\n\nconst body = Object.entries(fields)\n  .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v ?? ''))}`)\n  .join('&');\n\nheaders['Content-Type'] = 'application/x-www-form-urlencoded; charset=UTF-8';\n\n// 5. Send request\nconst response = await this.helpers.httpRequest({\n  method: 'POST',\n  url: 'https://palscity.com/includes/ajax/posts/post.php',\n  headers,\n  body,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nreturn [\n  {\n    json: {\n      body: response.body,\n    },\n  },\n];"
+        "jsCode": "const row = $input.item.json || {};\n\n// 1. Headers from Call 'palscity'\nlet rawHeaders;\ntry {\n  rawHeaders = $('Call \\'palscity\\'2').item.json?.headers_json;\n} catch {\n  rawHeaders = row.headers_json;\n}\n\nlet headers = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  headers = JSON.parse(rawHeaders);\n  if (typeof headers === 'string') headers = JSON.parse(headers);\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  headers = { ...rawHeaders };\n}\n\nfor (const key of Object.keys(headers)) {\n  const lower = key.toLowerCase();\n  if (\n    lower === 'content-length' ||\n    lower === 'content-type' ||\n    lower === 'host' ||\n    lower === 'accept-encoding'\n  ) {\n    delete headers[key];\n  }\n}\n\n// 2. Check uploadImageToPalscity\nlet uploadedSource = null;\ntry {\n  const s = $('uploadImageToPalscity').item.json?.files?.[0]?.source;\n  if (s) uploadedSource = String(s);\n} catch {\n  uploadedSource = null;\n}\n\n// 3. Check If quote\nlet quote = '';\ntry {\n  quote = $('If').item.json?.data?.quote ?? '';\n} catch {\n  quote = '';\n}\n\n// 4. Form fields (omit photos & photo_order when not uploaded)\nconst fields = {\n  handle: 'me',\n  photo_layout: 'classic',\n  latitude: (Math.random() * 180 - 90).toFixed(6),\n  longitude: (Math.random() * 180 - 90).toFixed(6),\n  video_category: String(Math.floor(Math.random() * 2) + 1),\n  is_anonymous: 'false',\n  is_schedule: 'false',\n  for_adult: 'false',\n  tips_enabled: 'true',\n  for_subscriptions: 'false',\n  is_paid: 'false',\n  is_paid_locked: 'false',\n  is_collaborative: 'false',\n};\n\n// if (uploadedSource) {\n//   fields.photos = JSON.stringify({\n//     [uploadedSource]: { source: uploadedSource, blur: 0 },\n//   });\n//   fields.photo_order = JSON.stringify([uploadedSource]);\n// }\nif (uploadedSource) {\n  fields.photos = JSON.stringify({\n    [uploadedSource]: { source: uploadedSource, blur: 0 },\n  });\n  fields.photo_order = JSON.stringify([uploadedSource]);\n} else {\n  fields.message = String(quote);\n}\n\nconst body = Object.entries(fields)\n  .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v ?? ''))}`)\n  .join('&');\n\nheaders['Content-Type'] = 'application/x-www-form-urlencoded; charset=UTF-8';\n\n// 5. Send request\nconst response = await this.helpers.httpRequest({\n  method: 'POST',\n  url: 'https://palscity.com/includes/ajax/posts/post.php',\n  headers,\n  body,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nreturn [\n  {\n    json: {\n      body: response.body,\n    },\n  },\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -464,
-        -80
+        -160,
+        336
       ],
-      "id": "10208578-46de-43e5-8c67-3cfb932ade3a",
-      "name": "Code in JavaScript"
+      "id": "a4791c21-809f-4b44-b9cb-d532efbf28fc",
+      "name": "Code in JavaScript1"
     },
     {
       "parameters": {
-        "content": "to be changed to post memes, refer gemini"
+        "method": "POST",
+        "url": "http://172.17.0.1:8000/meme",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\"X-API-Key\":\"saidinanakupenda\"}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"text\": \"{{ $json.data.quote }}\", \"width\": 1080, \"height\": 600, \"filename\": \"meme.png\"}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
       },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
       "position": [
-        -672,
-        -208
+        -608,
+        256
       ],
-      "id": "42ea6c15-7a47-4ac6-9247-2c9f7b5353a0",
-      "name": "Sticky Note"
+      "id": "4be113e0-0a2b-430b-8137-f65a89487afe",
+      "name": "generateMeme"
     }
   ],
   "connections": {
-    "Call 'palscity'": {
+    "uploadImageToPalscity": {
       "main": [
         [
           {
-            "node": "getSecret",
+            "node": "Code in JavaScript1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "generatePostNumbers": {
+    "If": {
       "main": [
         [
           {
-            "node": "checkIfLiked",
+            "node": "generateMeme",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "checkIfLiked": {
+    "Call 'palscity'2": {
       "main": [
         [
           {
-            "node": "Liked?",
+            "node": "getSecret1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Liked?": {
+    "generatePostNumbers1": {
+      "main": [
+        [
+          {
+            "node": "checkIfLiked1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkIfLiked1": {
+      "main": [
+        [
+          {
+            "node": "Liked?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Liked?1": {
       "main": [
         [],
         [
           {
-            "node": "getPostId",
+            "node": "getPostId1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "getPostId": {
+    "getPostId1": {
       "main": [
         [
           {
-            "node": "postReact",
+            "node": "postReact1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "getGuid": {
+    "getGuid1": {
       "main": [
         [
           {
-            "node": "freeQoute",
+            "node": "freeQoute1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "getSecret": {
+    "getSecret1": {
       "main": [
         [
           {
-            "node": "getGuid",
+            "node": "getGuid1",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "freeQoute": {
+    "freeQoute1": {
       "main": [
         [
           {
-            "node": "Code in JavaScript",
+            "node": "If",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Schedule Trigger": {
+    "Schedule Trigger1": {
       "main": [
         [
           {
-            "node": "Call 'palscity'",
+            "node": "Call 'palscity'2",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code in JavaScript": {
+    "Code in JavaScript1": {
       "main": [
         [
           {
-            "node": "generatePostNumbers",
+            "node": "generatePostNumbers1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generateMeme": {
+      "main": [
+        [
+          {
+            "node": "uploadImageToPalscity",
             "type": "main",
             "index": 0
           }
@@ -407,6 +542,14 @@
       "recurrenceRuleSignatures": [
         "minutes:27"
       ]
+    },
+    "node:Schedule Trigger1": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        "minutes:33"
+      ]
     }
   },
   "pinData": {},
@@ -422,9 +565,120 @@
     }
   ],
   "activeVersion": {
-    "versionId": "8a2afc32-0529-44ad-9a5c-07cab5979b27",
+    "versionId": "43245545-84ce-401a-9d72-819fbe29809f",
     "workflowId": "cOCOIDeWyGQSL5xy",
     "nodes": [
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://palscity.com/includes/ajax/data/upload.php",
+          "sendHeaders": true,
+          "specifyHeaders": "json",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'2').item.json.headers_json }}",
+          "sendBody": true,
+          "contentType": "multipart-form-data",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "name": "secret",
+                "value": "={{ $('getGuid1').item.json.secret }}"
+              },
+              {
+                "name": "type",
+                "value": "photos"
+              },
+              {
+                "name": "handle",
+                "value": "publisher"
+              },
+              {
+                "name": "multiple",
+                "value": "true"
+              },
+              {
+                "name": "item_upload",
+                "value": "true"
+              },
+              {
+                "name": "name",
+                "value": "=palscity.jpg"
+              },
+              {
+                "name": "guid",
+                "value": "={{ $('getGuid1').item.json.guid }}"
+              },
+              {
+                "name": "chunkIndex",
+                "value": "0"
+              },
+              {
+                "name": "totalChunks",
+                "value": "1"
+              },
+              {
+                "name": "fileIndex",
+                "value": "0"
+              },
+              {
+                "name": "totalFiles",
+                "value": "1"
+              },
+              {
+                "name": "blur",
+                "value": "false"
+              },
+              {
+                "parameterType": "formBinaryData",
+                "name": "file",
+                "inputDataFieldName": "data"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -384,
+          256
+        ],
+        "id": "84abeade-0d5c-40df-a368-2c1ca4f9c897",
+        "name": "uploadImageToPalscity"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "2c6abea3-08d8-453b-9478-3037124ea710",
+                "leftValue": "={{ String(Math.random() < 0.3) }}",
+                "rightValue": "true",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals",
+                  "name": "filter.operator.equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          -832,
+          336
+        ],
+        "id": "ef2abd56-59e5-416e-935b-93c2b1652b47",
+        "name": "If"
+      },
       {
         "parameters": {
           "workflowId": {
@@ -447,11 +701,11 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.4,
         "position": [
-          -1360,
-          -80
+          -1728,
+          336
         ],
-        "id": "14caceae-9d4b-4d28-b133-ec117e1aac74",
-        "name": "Call 'palscity'"
+        "id": "09ea7a3e-b016-49bb-88ea-ec4e50043f1b",
+        "name": "Call 'palscity'2"
       },
       {
         "parameters": {
@@ -459,7 +713,7 @@
           "url": "https://palscity.com/includes/ajax/posts/reaction.php",
           "sendHeaders": true,
           "specifyHeaders": "json",
-          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'2').item.json.headers_json }}",
           "sendBody": true,
           "contentType": "multipart-form-data",
           "bodyParameters": {
@@ -474,7 +728,7 @@
               },
               {
                 "name": "id",
-                "value": "={{ $('getPostId').item.json.post_id }}"
+                "value": "={{ $('getPostId1').item.json.post_id }}"
               }
             ]
           },
@@ -483,25 +737,24 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          656,
-          -80
+          960,
+          336
         ],
-        "id": "f833feb9-9ae2-49f8-8e1a-38d4de608960",
-        "name": "postReact",
-        "onError": "continueRegularOutput"
+        "id": "7d08d3d0-a8e9-4aaf-9aa6-dc9a55ad9786",
+        "name": "postReact1"
       },
       {
         "parameters": {
-          "jsCode": "const input = $input.first().json.body.post_id\nconst end = Number(input ?? 5043)-1;\nconst count = 17;\nconst rangeSize =1000; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
+          "jsCode": "const input = $input.first().json.body.post_id\nconst end = Number(input ?? 5043)-1;\nconst count = 17;\nconst rangeSize =1500; // matches your original 35149..35180 gap (31 below end)\n\nif (!Number.isFinite(end)) {\n  throw new Error('end must be a valid number');\n}\n\nconst min = end - rangeSize;\nconst max = end - 1; // strictly below end\n\n// Build unique pool in [min, max]\nconst pool = [];\nfor (let n = min; n <= max; n++) {\n  pool.push(n);\n}\n\n// Shuffle (Fisher-Yates) and take 30 unique numbers\nfor (let i = pool.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [pool[i], pool[j]] = [pool[j], pool[i]];\n}\n\nreturn pool.slice(0, count).map((n) => ({\n  json: {\n    post: n,\n  },\n}));"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -240,
-          -80
+          64,
+          336
         ],
-        "id": "cc0bc490-a5e1-4482-b56b-336a1599d58e",
-        "name": "generatePostNumbers"
+        "id": "b2b5d191-86b4-4256-8fb8-1bf3b363705c",
+        "name": "generatePostNumbers1"
       },
       {
         "parameters": {
@@ -517,17 +770,17 @@
           },
           "sendHeaders": true,
           "specifyHeaders": "json",
-          "jsonHeaders": "={{ $('Call \\'palscity\\'').item.json.headers_json }}",
+          "jsonHeaders": "={{ $('Call \\'palscity\\'2').item.json.headers_json }}",
           "options": {}
         },
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          -16,
-          -80
+          288,
+          336
         ],
-        "id": "4eecb083-b78f-4012-86b8-d0ea66d8662c",
-        "name": "checkIfLiked"
+        "id": "f4d4e0f3-4ab4-4d39-aa09-a42aaec4c1cb",
+        "name": "checkIfLiked1"
       },
       {
         "parameters": {
@@ -558,11 +811,11 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.4,
         "position": [
-          208,
-          -80
+          512,
+          336
         ],
-        "id": "56ab4db4-5e4c-46a9-9b50-31927b97cce3",
-        "name": "Liked?"
+        "id": "4d12e08f-21c0-4fe0-8e3b-b006c3eeb27a",
+        "name": "Liked?1"
       },
       {
         "parameters": {
@@ -572,11 +825,11 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          432,
-          -80
+          736,
+          336
         ],
-        "id": "d1d67fad-39ea-4fa0-ba25-f7c70af09d59",
-        "name": "getPostId"
+        "id": "dc775e46-7ff9-4c39-afc3-a613dc1c2789",
+        "name": "getPostId1"
       },
       {
         "parameters": {
@@ -585,11 +838,11 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -912,
-          -80
+          -1280,
+          336
         ],
-        "id": "929330f8-3c82-498d-aa1c-7ffd3f072455",
-        "name": "getGuid"
+        "id": "315eb74f-d031-4da7-a7a2-6176e90429fc",
+        "name": "getGuid1"
       },
       {
         "parameters": {
@@ -598,11 +851,11 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -1136,
-          -80
+          -1504,
+          336
         ],
-        "id": "8668fd2d-1ef7-40ac-ba2b-ed4293862c8f",
-        "name": "getSecret"
+        "id": "a7d928be-7d1e-4191-aa80-512964c0abb6",
+        "name": "getSecret1"
       },
       {
         "parameters": {
@@ -615,11 +868,11 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          -688,
-          -80
+          -1056,
+          336
         ],
-        "id": "c5a0235d-60c1-4b8d-9c86-b4b74f0dcf3f",
-        "name": "freeQoute"
+        "id": "d9b6e72d-7b73-489e-a5c8-2d7a0812cfd9",
+        "name": "freeQoute1"
       },
       {
         "parameters": {
@@ -627,7 +880,7 @@
             "interval": [
               {
                 "field": "minutes",
-                "minutesInterval": 27
+                "minutesInterval": 33
               }
             ]
           }
@@ -635,174 +888,199 @@
         "type": "n8n-nodes-base.scheduleTrigger",
         "typeVersion": 1.4,
         "position": [
-          -1584,
-          -80
+          -1952,
+          336
         ],
-        "id": "be0964b7-669c-45f9-b21a-8e92400dee10",
-        "name": "Schedule Trigger"
+        "id": "14d25213-45df-4892-a7cc-82ada224e336",
+        "name": "Schedule Trigger1"
       },
       {
         "parameters": {
-          "workflowId": {
-            "__rl": true,
-            "value": "Gp4zC6XceX2Skmpw",
-            "mode": "list",
-            "cachedResultUrl": "/workflow/Gp4zC6XceX2Skmpw",
-            "cachedResultName": "palscity"
-          },
-          "workflowInputs": {
-            "mappingMode": "defineBelow",
-            "value": {},
-            "matchingColumns": [],
-            "schema": [],
-            "attemptToConvertTypes": false,
-            "convertFieldsToString": true
-          },
-          "mode": "each",
-          "options": {}
-        },
-        "type": "n8n-nodes-base.executeWorkflow",
-        "typeVersion": 1.4,
-        "position": [
-          -1584,
-          -304
-        ],
-        "id": "dea1a544-602c-489f-8d9e-db8cef6d4737",
-        "name": "Call 'palscity'1"
-      },
-      {
-        "parameters": {
-          "jsCode": "const row = $input.item.json || {};\n\n// 1. Headers from Call 'palscity'\nlet rawHeaders;\ntry {\n  rawHeaders = $('Call \\'palscity\\'').item.json?.headers_json;\n} catch {\n  rawHeaders = row.headers_json;\n}\n\nlet headers = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  headers = JSON.parse(rawHeaders);\n  if (typeof headers === 'string') headers = JSON.parse(headers);\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  headers = { ...rawHeaders };\n}\n\nfor (const key of Object.keys(headers)) {\n  const lower = key.toLowerCase();\n  if (\n    lower === 'content-length' ||\n    lower === 'content-type' ||\n    lower === 'host' ||\n    lower === 'accept-encoding'\n  ) {\n    delete headers[key];\n  }\n}\n\n// 2. Check uploadImageToPalscity\nlet uploadedSource = null;\ntry {\n  const s = $('uploadImageToPalscity').item.json?.files?.[0]?.source;\n  if (s) uploadedSource = String(s);\n} catch {\n  uploadedSource = null;\n}\n\n// 3. Check If quote\nlet quote = '';\ntry {\n  quote = $('freeQoute').item.json?.data?.quote ?? '';\n} catch {\n  quote = '';\n}\n\n// 4. Form fields (omit photos & photo_order when not uploaded)\nconst fields = {\n  handle: 'me',\n  photo_layout: 'classic',\n  latitude: (Math.random() * 180 - 90).toFixed(6),\n  longitude: (Math.random() * 180 - 90).toFixed(6),\n  video_category: String(Math.floor(Math.random() * 2) + 1),\n  is_anonymous: 'false',\n  is_schedule: 'false',\n  for_adult: 'false',\n  tips_enabled: 'true',\n  for_subscriptions: 'false',\n  is_paid: 'false',\n  is_paid_locked: 'false',\n  is_collaborative: 'false',\n};\n\n// if (uploadedSource) {\n//   fields.photos = JSON.stringify({\n//     [uploadedSource]: { source: uploadedSource, blur: 0 },\n//   });\n//   fields.photo_order = JSON.stringify([uploadedSource]);\n// }\nif (uploadedSource) {\n  fields.photos = JSON.stringify({\n    [uploadedSource]: { source: uploadedSource, blur: 0 },\n  });\n  fields.photo_order = JSON.stringify([uploadedSource]);\n} else {\n  fields.message = String(quote);\n}\n\nconst body = Object.entries(fields)\n  .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v ?? ''))}`)\n  .join('&');\n\nheaders['Content-Type'] = 'application/x-www-form-urlencoded; charset=UTF-8';\n\n// 5. Send request\nconst response = await this.helpers.httpRequest({\n  method: 'POST',\n  url: 'https://palscity.com/includes/ajax/posts/post.php',\n  headers,\n  body,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nreturn [\n  {\n    json: {\n      body: response.body,\n    },\n  },\n];"
+          "jsCode": "const row = $input.item.json || {};\n\n// 1. Headers from Call 'palscity'\nlet rawHeaders;\ntry {\n  rawHeaders = $('Call \\'palscity\\'2').item.json?.headers_json;\n} catch {\n  rawHeaders = row.headers_json;\n}\n\nlet headers = {};\nif (typeof rawHeaders === 'string' && rawHeaders.trim()) {\n  headers = JSON.parse(rawHeaders);\n  if (typeof headers === 'string') headers = JSON.parse(headers);\n} else if (rawHeaders && typeof rawHeaders === 'object') {\n  headers = { ...rawHeaders };\n}\n\nfor (const key of Object.keys(headers)) {\n  const lower = key.toLowerCase();\n  if (\n    lower === 'content-length' ||\n    lower === 'content-type' ||\n    lower === 'host' ||\n    lower === 'accept-encoding'\n  ) {\n    delete headers[key];\n  }\n}\n\n// 2. Check uploadImageToPalscity\nlet uploadedSource = null;\ntry {\n  const s = $('uploadImageToPalscity').item.json?.files?.[0]?.source;\n  if (s) uploadedSource = String(s);\n} catch {\n  uploadedSource = null;\n}\n\n// 3. Check If quote\nlet quote = '';\ntry {\n  quote = $('If').item.json?.data?.quote ?? '';\n} catch {\n  quote = '';\n}\n\n// 4. Form fields (omit photos & photo_order when not uploaded)\nconst fields = {\n  handle: 'me',\n  photo_layout: 'classic',\n  latitude: (Math.random() * 180 - 90).toFixed(6),\n  longitude: (Math.random() * 180 - 90).toFixed(6),\n  video_category: String(Math.floor(Math.random() * 2) + 1),\n  is_anonymous: 'false',\n  is_schedule: 'false',\n  for_adult: 'false',\n  tips_enabled: 'true',\n  for_subscriptions: 'false',\n  is_paid: 'false',\n  is_paid_locked: 'false',\n  is_collaborative: 'false',\n};\n\n// if (uploadedSource) {\n//   fields.photos = JSON.stringify({\n//     [uploadedSource]: { source: uploadedSource, blur: 0 },\n//   });\n//   fields.photo_order = JSON.stringify([uploadedSource]);\n// }\nif (uploadedSource) {\n  fields.photos = JSON.stringify({\n    [uploadedSource]: { source: uploadedSource, blur: 0 },\n  });\n  fields.photo_order = JSON.stringify([uploadedSource]);\n} else {\n  fields.message = String(quote);\n}\n\nconst body = Object.entries(fields)\n  .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v ?? ''))}`)\n  .join('&');\n\nheaders['Content-Type'] = 'application/x-www-form-urlencoded; charset=UTF-8';\n\n// 5. Send request\nconst response = await this.helpers.httpRequest({\n  method: 'POST',\n  url: 'https://palscity.com/includes/ajax/posts/post.php',\n  headers,\n  body,\n  returnFullResponse: true,\n  ignoreHttpStatusErrors: true,\n});\n\nreturn [\n  {\n    json: {\n      body: response.body,\n    },\n  },\n];"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -464,
-          -80
+          -160,
+          336
         ],
-        "id": "10208578-46de-43e5-8c67-3cfb932ade3a",
-        "name": "Code in JavaScript"
+        "id": "a4791c21-809f-4b44-b9cb-d532efbf28fc",
+        "name": "Code in JavaScript1"
       },
       {
         "parameters": {
-          "content": "to be changed to post memes, refer gemini"
+          "method": "POST",
+          "url": "http://172.17.0.1:8000/meme",
+          "sendHeaders": true,
+          "specifyHeaders": "json",
+          "jsonHeaders": "{\"X-API-Key\":\"saidinanakupenda\"}",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={\"text\": \"{{ $json.data.quote }}\", \"width\": 1080, \"height\": 600, \"filename\": \"meme.png\"}",
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "file"
+              }
+            }
+          }
         },
-        "type": "n8n-nodes-base.stickyNote",
-        "typeVersion": 1,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
         "position": [
-          -672,
-          -208
+          -608,
+          256
         ],
-        "id": "42ea6c15-7a47-4ac6-9247-2c9f7b5353a0",
-        "name": "Sticky Note"
+        "id": "4be113e0-0a2b-430b-8137-f65a89487afe",
+        "name": "generateMeme"
       }
     ],
     "connections": {
-      "Call 'palscity'": {
+      "uploadImageToPalscity": {
         "main": [
           [
             {
-              "node": "getSecret",
+              "node": "Code in JavaScript1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "generatePostNumbers": {
+      "If": {
         "main": [
           [
             {
-              "node": "checkIfLiked",
+              "node": "generateMeme",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Code in JavaScript1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "checkIfLiked": {
+      "Call 'palscity'2": {
         "main": [
           [
             {
-              "node": "Liked?",
+              "node": "getSecret1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Liked?": {
+      "generatePostNumbers1": {
+        "main": [
+          [
+            {
+              "node": "checkIfLiked1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "checkIfLiked1": {
+        "main": [
+          [
+            {
+              "node": "Liked?1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Liked?1": {
         "main": [
           [],
           [
             {
-              "node": "getPostId",
+              "node": "getPostId1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "getPostId": {
+      "getPostId1": {
         "main": [
           [
             {
-              "node": "postReact",
+              "node": "postReact1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "getGuid": {
+      "getGuid1": {
         "main": [
           [
             {
-              "node": "freeQoute",
+              "node": "freeQoute1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "getSecret": {
+      "getSecret1": {
         "main": [
           [
             {
-              "node": "getGuid",
+              "node": "getGuid1",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "freeQoute": {
+      "freeQoute1": {
         "main": [
           [
             {
-              "node": "Code in JavaScript",
+              "node": "If",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Schedule Trigger": {
+      "Schedule Trigger1": {
         "main": [
           [
             {
-              "node": "Call 'palscity'",
+              "node": "Call 'palscity'2",
               "type": "main",
               "index": 0
             }
           ]
         ]
       },
-      "Code in JavaScript": {
+      "Code in JavaScript1": {
         "main": [
           [
             {
-              "node": "generatePostNumbers",
+              "node": "generatePostNumbers1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "generateMeme": {
+        "main": [
+          [
+            {
+              "node": "uploadImageToPalscity",
               "type": "main",
               "index": 0
             }
@@ -812,10 +1090,10 @@
     },
     "nodeGroups": [],
     "authors": "pope kumar",
-    "name": "Version 8a2afc32",
+    "name": "Version 43245545",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-23T11:50:58.887Z",
-    "updatedAt": "2026-12-23T16:51:39.000Z"
+    "createdAt": "2026-12-23T20:31:13.567Z",
+    "updatedAt": "2026-12-23T20:37:38.000Z"
   }
 }
