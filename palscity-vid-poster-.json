@@ -1,21 +1,21 @@
 {
-  "id": "HP1sIamwJQ7cAj8k",
+  "id": "ExOdbaL5TXVBBHYe",
   "name": "palscity-vid-poster",
   "active": true,
-  "activeVersionId": "e6acab76-393a-43ab-a5bc-6136e87ee0e0",
-  "createdAt": "2026-12-17T07:13:48.056Z",
-  "updatedAt": "2026-12-21T08:43:18.187Z",
+  "activeVersionId": "00a58762-b11d-4c22-97c3-6a91f6a2241e",
+  "createdAt": "2026-12-23T06:57:26.980Z",
+  "updatedAt": "2026-12-23T07:03:26.203Z",
   "isArchived": false,
-  "versionId": "e6acab76-393a-43ab-a5bc-6136e87ee0e0",
+  "versionId": "00a58762-b11d-4c22-97c3-6a91f6a2241e",
   "triggerCount": 1,
   "nodes": [
     {
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "Eq7iWlWHlJoOFZiU",
+          "value": "Gp4zC6XceX2Skmpw",
           "mode": "list",
-          "cachedResultUrl": "/workflow/Eq7iWlWHlJoOFZiU",
+          "cachedResultUrl": "/workflow/Gp4zC6XceX2Skmpw",
           "cachedResultName": "palscity"
         },
         "workflowInputs": {
@@ -31,10 +31,10 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        -768,
-        -544
+        -672,
+        192
       ],
-      "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
+      "id": "275856e7-071f-4754-8d07-1672bca7efbf",
       "name": "Call 'palscity'"
     },
     {
@@ -57,10 +57,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -240,
-        -512
+        -144,
+        224
       ],
-      "id": "6d55fbed-efea-4b3d-99f5-f341266bee57",
+      "id": "ca9e4e32-df02-4ef8-b36f-b54d4e17bb18",
       "name": "getTikData"
     },
     {
@@ -77,10 +77,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        -16,
-        -512
+        80,
+        224
       ],
-      "id": "7d77a17c-988d-42e2-83db-19ae4b01207f",
+      "id": "334c9f1f-5782-4617-9b79-1b3351efca56",
       "name": "downloadVideo"
     },
     {
@@ -154,10 +154,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        208,
-        -512
+        304,
+        224
       ],
-      "id": "87623714-8171-4fa3-a24a-48897824b05c",
+      "id": "94dcda5b-9404-46fb-8d10-c218df1faffc",
       "name": "uploadVideoToPalscity"
     },
     {
@@ -167,10 +167,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -464,
-        -512
+        -368,
+        224
       ],
-      "id": "5e687d2b-e65c-4727-a946-a9f124b580be",
+      "id": "349e39da-33a3-4683-aa8f-0aef5907d85c",
       "name": "getGuid"
     },
     {
@@ -247,10 +247,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        432,
-        -512
+        528,
+        224
       ],
-      "id": "fc2f2448-ee6f-4d41-88a4-c42a5196d001",
+      "id": "e2590572-3f92-47bd-838c-c4266094eb19",
       "name": "post"
     },
     {
@@ -263,15 +263,15 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
-        -720,
-        -944
+        -624,
+        -208
       ],
-      "id": "be61a683-f9bf-4917-b67c-aadd5513273d",
+      "id": "f26f2770-276f-4ffd-b9f7-0673a286801f",
       "name": "Telegram Trigger",
-      "webhookId": "bda69038-b668-4857-8d31-7cc65f1b0876",
+      "webhookId": "6c0d8742-157b-45b6-8a12-ab5547042b90",
       "credentials": {
         "telegramApi": {
-          "id": "F1PYL8aAVf6w1hQL",
+          "id": "1Dg21dUJkGoLAJFD",
           "name": "Telegram account"
         }
       }
@@ -285,15 +285,15 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        576,
-        -800
+        672,
+        -64
       ],
-      "id": "285b0a6d-e42a-4a33-afed-73d736572bf9",
+      "id": "338f258c-7f8d-4975-b27f-5388c669e66b",
       "name": "Send a text message",
-      "webhookId": "3d6c08de-7900-4809-ad4c-e630c8842b35",
+      "webhookId": "806a7097-4f19-4b0a-a235-0bb2c528d61f",
       "credentials": {
         "telegramApi": {
-          "id": "F1PYL8aAVf6w1hQL",
+          "id": "1Dg21dUJkGoLAJFD",
           "name": "Telegram account"
         }
       }
@@ -305,10 +305,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -496,
-        -768
+        -400,
+        -32
       ],
-      "id": "07b167fd-246b-4819-ae49-f6ac0fe6e3cb",
+      "id": "b8e7f991-6d40-41ad-bb65-355621d58596",
       "name": "getSecret"
     }
   ],
@@ -416,23 +416,23 @@
   "shared": [
     {
       "role": "workflow:owner",
-      "workflowId": "HP1sIamwJQ7cAj8k",
-      "projectId": "GWjHbV4WVzxYGws4",
-      "createdAt": "2026-12-17T07:13:48.058Z",
-      "updatedAt": "2026-12-17T07:13:48.058Z"
+      "workflowId": "ExOdbaL5TXVBBHYe",
+      "projectId": "rRIJrpdlaY0Sprte",
+      "createdAt": "2026-12-23T06:57:26.983Z",
+      "updatedAt": "2026-12-23T06:57:26.983Z"
     }
   ],
   "activeVersion": {
-    "versionId": "e6acab76-393a-43ab-a5bc-6136e87ee0e0",
-    "workflowId": "HP1sIamwJQ7cAj8k",
+    "versionId": "00a58762-b11d-4c22-97c3-6a91f6a2241e",
+    "workflowId": "ExOdbaL5TXVBBHYe",
     "nodes": [
       {
         "parameters": {
           "workflowId": {
             "__rl": true,
-            "value": "Eq7iWlWHlJoOFZiU",
+            "value": "Gp4zC6XceX2Skmpw",
             "mode": "list",
-            "cachedResultUrl": "/workflow/Eq7iWlWHlJoOFZiU",
+            "cachedResultUrl": "/workflow/Gp4zC6XceX2Skmpw",
             "cachedResultName": "palscity"
           },
           "workflowInputs": {
@@ -448,10 +448,10 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.4,
         "position": [
-          -768,
-          -544
+          -672,
+          192
         ],
-        "id": "73c6a397-41d8-4f5e-91bc-6ed44f24ba1a",
+        "id": "275856e7-071f-4754-8d07-1672bca7efbf",
         "name": "Call 'palscity'"
       },
       {
@@ -474,10 +474,10 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          -240,
-          -512
+          -144,
+          224
         ],
-        "id": "6d55fbed-efea-4b3d-99f5-f341266bee57",
+        "id": "ca9e4e32-df02-4ef8-b36f-b54d4e17bb18",
         "name": "getTikData"
       },
       {
@@ -494,10 +494,10 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          -16,
-          -512
+          80,
+          224
         ],
-        "id": "7d77a17c-988d-42e2-83db-19ae4b01207f",
+        "id": "334c9f1f-5782-4617-9b79-1b3351efca56",
         "name": "downloadVideo"
       },
       {
@@ -571,10 +571,10 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          208,
-          -512
+          304,
+          224
         ],
-        "id": "87623714-8171-4fa3-a24a-48897824b05c",
+        "id": "94dcda5b-9404-46fb-8d10-c218df1faffc",
         "name": "uploadVideoToPalscity"
       },
       {
@@ -584,10 +584,10 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -464,
-          -512
+          -368,
+          224
         ],
-        "id": "5e687d2b-e65c-4727-a946-a9f124b580be",
+        "id": "349e39da-33a3-4683-aa8f-0aef5907d85c",
         "name": "getGuid"
       },
       {
@@ -664,10 +664,10 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.5,
         "position": [
-          432,
-          -512
+          528,
+          224
         ],
-        "id": "fc2f2448-ee6f-4d41-88a4-c42a5196d001",
+        "id": "e2590572-3f92-47bd-838c-c4266094eb19",
         "name": "post"
       },
       {
@@ -680,15 +680,15 @@
         "type": "n8n-nodes-base.telegramTrigger",
         "typeVersion": 1.5,
         "position": [
-          -720,
-          -944
+          -624,
+          -208
         ],
-        "id": "be61a683-f9bf-4917-b67c-aadd5513273d",
+        "id": "f26f2770-276f-4ffd-b9f7-0673a286801f",
         "name": "Telegram Trigger",
-        "webhookId": "bda69038-b668-4857-8d31-7cc65f1b0876",
+        "webhookId": "6c0d8742-157b-45b6-8a12-ab5547042b90",
         "credentials": {
           "telegramApi": {
-            "id": "F1PYL8aAVf6w1hQL",
+            "id": "1Dg21dUJkGoLAJFD",
             "name": "Telegram account"
           }
         }
@@ -702,15 +702,15 @@
         "type": "n8n-nodes-base.telegram",
         "typeVersion": 1.2,
         "position": [
-          576,
-          -800
+          672,
+          -64
         ],
-        "id": "285b0a6d-e42a-4a33-afed-73d736572bf9",
+        "id": "338f258c-7f8d-4975-b27f-5388c669e66b",
         "name": "Send a text message",
-        "webhookId": "3d6c08de-7900-4809-ad4c-e630c8842b35",
+        "webhookId": "806a7097-4f19-4b0a-a235-0bb2c528d61f",
         "credentials": {
           "telegramApi": {
-            "id": "F1PYL8aAVf6w1hQL",
+            "id": "1Dg21dUJkGoLAJFD",
             "name": "Telegram account"
           }
         }
@@ -722,10 +722,10 @@
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
         "position": [
-          -496,
-          -768
+          -400,
+          -32
         ],
-        "id": "07b167fd-246b-4819-ae49-f6ac0fe6e3cb",
+        "id": "b8e7f991-6d40-41ad-bb65-355621d58596",
         "name": "getSecret"
       }
     ],
@@ -820,11 +820,11 @@
       }
     },
     "nodeGroups": [],
-    "authors": "Patel kush",
-    "name": "Version e6acab76",
+    "authors": "pope kumar",
+    "name": "Version 00a58762",
     "description": "",
-    "autosaved": true,
-    "createdAt": "2026-12-21T08:43:18.189Z",
-    "updatedAt": "2026-12-21T08:43:23.000Z"
+    "autosaved": false,
+    "createdAt": "2026-12-23T07:03:26.206Z",
+    "updatedAt": "2026-12-23T07:04:40.000Z"
   }
 }
