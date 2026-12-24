@@ -2,11 +2,11 @@
   "id": "ExOdbaL5TXVBBHYe",
   "name": "palscity-vid-poster",
   "active": true,
-  "activeVersionId": "1985ae5b-f51e-4c0b-8fdb-8aca215b7584",
+  "activeVersionId": "afca5dc7-2d78-4600-a566-a9a34c9622bd",
   "createdAt": "2026-12-23T06:57:26.980Z",
-  "updatedAt": "2026-12-23T14:39:45.862Z",
+  "updatedAt": "2026-12-24T15:28:17.231Z",
   "isArchived": false,
-  "versionId": "1985ae5b-f51e-4c0b-8fdb-8aca215b7584",
+  "versionId": "afca5dc7-2d78-4600-a566-a9a34c9622bd",
   "triggerCount": 1,
   "nodes": [
     {
@@ -158,7 +158,9 @@
         224
       ],
       "id": "94dcda5b-9404-46fb-8d10-c218df1faffc",
-      "name": "uploadVideoToPalscity"
+      "name": "uploadVideoToPalscity",
+      "alwaysOutputData": false,
+      "notesInFlow": false
     },
     {
       "parameters": {
@@ -427,7 +429,7 @@
     }
   ],
   "activeVersion": {
-    "versionId": "1985ae5b-f51e-4c0b-8fdb-8aca215b7584",
+    "versionId": "afca5dc7-2d78-4600-a566-a9a34c9622bd",
     "workflowId": "ExOdbaL5TXVBBHYe",
     "nodes": [
       {
@@ -579,7 +581,9 @@
           224
         ],
         "id": "94dcda5b-9404-46fb-8d10-c218df1faffc",
-        "name": "uploadVideoToPalscity"
+        "name": "uploadVideoToPalscity",
+        "alwaysOutputData": false,
+        "notesInFlow": false
       },
       {
         "parameters": {
@@ -829,10 +833,10 @@
     },
     "nodeGroups": [],
     "authors": "pope kumar",
-    "name": "Version 1985ae5b",
+    "name": "Version afca5dc7",
     "description": "",
     "autosaved": true,
-    "createdAt": "2026-12-23T14:39:45.863Z",
-    "updatedAt": "2026-12-23T14:39:53.000Z"
+    "createdAt": "2026-12-24T15:28:17.232Z",
+    "updatedAt": "2026-12-24T15:28:23.000Z"
   }
 }
